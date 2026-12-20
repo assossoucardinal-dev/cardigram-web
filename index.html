@@ -1,339 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b8f">
-<title>CARDILAS — Réseau scolaire</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d45">
+<title>CARDILAS — Notre collège, notre communauté, notre réseau.</title>
 <style>
-:root {
-  --blue:#173b8f;
-  --blue2:#2563eb;
-  --bg:#f3f6fc;
-  --panel:#fff;
-  --text:#18243a;
-  --muted:#738099;
-  --line:#e5eaf2;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font:15px system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
-.sidebar{
-  background:var(--panel);border-right:1px solid var(--line);
-  padding:22px 15px;position:sticky;top:0;height:100vh;
-}
-.brand{display:flex;align-items:center;gap:10px;padding:5px 10px 25px}
-.logo{
-  width:42px;height:42px;background:var(--blue);color:white;
-  border-radius:13px;display:grid;place-items:center;font-size:22px;
-}
-.brand strong{font-size:23px;color:var(--blue);letter-spacing:-1px}
-.brand small{display:block;color:var(--muted);font-size:10px}
-.nav-label{font-size:11px;color:var(--muted);font-weight:800;
-  padding:15px 12px 8px;text-transform:uppercase}
-.nav button{
-  width:100%;border:0;background:transparent;text-align:left;
-  padding:12px;border-radius:11px;margin:3px 0;color:var(--text);
-  display:flex;align-items:center;gap:12px;font-weight:600;
-}
-.nav button:hover,.nav button.active{background:#eaf0ff;color:var(--blue)}
-.nav-icon{width:23px;text-align:center;font-size:19px}
-.sidebar-bottom{position:absolute;bottom:18px;left:15px;right:15px}
-.profile-mini{display:flex;align-items:center;gap:10px;padding:12px;
-  border-top:1px solid var(--line)}
-.avatar{width:39px;height:39px;border-radius:50%;background:#dce7ff;
-  display:grid;place-items:center;color:var(--blue);font-weight:800}
-.profile-mini small{display:block;color:var(--muted)}
-main{min-width:0}
-.topbar{
-  height:70px;background:var(--panel);border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 30px;position:sticky;top:0;z-index:5;
-}
-.top-title{font-size:19px;font-weight:800}
-.top-actions{display:flex;align-items:center;gap:12px}
-.top-actions button{
-  border:1px solid var(--line);background:var(--panel);
-  border-radius:10px;padding:9px 12px;color:var(--text)
-}
-.content{max-width:1100px;margin:auto;padding:28px}
-.page{display:none}
-.page.active{display:block}
-.welcome{
-  background:linear-gradient(120deg,#173b8f,#3477e8);
-  color:white;border-radius:19px;padding:28px;margin-bottom:22px;
-}
-.welcome h1{margin:0 0 8px;font-size:26px}
-.welcome p{margin:0;color:#e0eaff;line-height:1.6}
-.section-title{font-size:19px;margin:25px 0 14px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;padding:19px;margin-bottom:15px;
-}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat strong{font-size:25px;color:var(--blue);display:block}
-.stat span{font-size:13px;color:var(--muted)}
-.post-form textarea{
-  width:100%;min-height:75px;resize:vertical;border:1px solid var(--line);
-  border-radius:11px;padding:12px;outline-color:var(--blue2);
-}
-.primary{
-  background:var(--blue);color:white;border:0;border-radius:10px;
-  padding:11px 17px;font-weight:700;
-}
-.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.post-head small{display:block;color:var(--muted)}
-.post-content{line-height:1.6;white-space:pre-wrap}
-.post-actions{display:flex;gap:15px;margin-top:15px}
-.post-actions button{
-  border:0;background:transparent;color:var(--muted);padding:5px;
-}
-.post-actions button:hover{color:var(--blue)}
-.item{
-  display:flex;align-items:center;gap:13px;padding:14px 0;
-  border-bottom:1px solid var(--line);
-}
-.item:last-child{border:0}
-.item-icon{
-  width:43px;height:43px;border-radius:12px;background:#eaf0ff;
-  display:grid;place-items:center;font-size:21px;
-}
-.item small{display:block;color:var(--muted);margin-top:3px}
-.tag{
-  display:inline-block;background:#eaf0ff;color:var(--blue);
-  border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;
-}
-.notice{
-  background:#fff7df;border:1px solid #f3e4ae;color:#745c16;
-  padding:12px;border-radius:11px;font-size:12px;margin-top:18px;
-}
-.empty{color:var(--muted);padding:20px;text-align:center}
-input{
-  width:100%;padding:11px;border:1px solid var(--line);
-  border-radius:9px;margin:7px 0 15px;
-}
-.mobile-menu{display:none}
-body.dark{
-  --bg:#111827;--panel:#1d2939;--text:#edf2fa;
-  --muted:#a3b0c3;--line:#344256;
-}
-body.dark .nav button.active,body.dark .item-icon{background:#263b60}
-body.dark .notice{background:#443b22;color:#ffe7a1}
-@media(max-width:800px){
-  .app{grid-template-columns:1fr}
-  .sidebar{
-    display:none;position:fixed;z-index:10;width:260px;
-    box-shadow:0 10px 40px #0003;
-  }
-  .sidebar.open{display:block}
-  .mobile-menu{display:inline-block}
-  .topbar{padding:0 14px}
-  .content{padding:17px}
-  .grid{grid-template-columns:1fr}
-}
+:root{--navy:#101d45;--navy2:#172958;--blue:#315cf5;--blue2:#6d8cff;--cyan:#dff5ff;--bg:#f3f6fc;--card:#fff;--text:#17213b;--muted:#75809a;--line:#e8edf6;--green:#18a979;--shadow:0 12px 34px rgba(24,45,91,.08);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{background:linear-gradient(180deg,#101d45,#182b5b);color:#fff;padding:26px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#8ce5ff,#5574ff);display:grid;place-items:center;color:#12214d;font-weight:950;font-size:20px;box-shadow:0 8px 20px #07133366}.brand strong{font-size:21px;letter-spacing:1.5px}.brand small{display:block;color:#aebce4;font-size:10px;letter-spacing:.3px;margin-top:-3px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#8798c7;padding:12px 13px 8px;font-weight:800}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#cbd5f1;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:13px;font-weight:600;transition:.2s}.nav button:hover,.nav button.active{background:#ffffff17;color:white}.nav button.active{box-shadow:inset 3px 0 #83dfff}.ico{width:20px;text-align:center;font-size:17px}.nav .count{margin-left:auto;background:#ffce70;color:#4b3510;border-radius:20px;padding:1px 7px;font-size:10px}.side-bottom{margin-top:auto}.school-chip{border:1px solid #ffffff20;background:#ffffff0c;padding:13px;border-radius:15px;display:flex;gap:10px;align-items:center}.school-emblem{width:35px;height:35px;border-radius:11px;background:#d9f3ff;color:#17316c;display:grid;place-items:center;font-weight:900}.school-chip b{font-size:12px;display:block}.school-chip small{color:#aebce4;font-size:10px}
+main{min-width:0}.topbar{height:78px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}.top-actions{display:flex;align-items:center;gap:13px}.search{width:min(270px,28vw);position:relative}.search input{width:100%;background:#f3f6fc;border:1px solid transparent;border-radius:12px;padding:10px 13px 10px 36px;outline:none}.search input:focus{border-color:#9bb0ff;background:white}.search span{position:absolute;left:12px;top:8px;color:#8490aa}.roundbtn{width:39px;height:39px;border-radius:13px;background:#f3f6fc;color:#34415f;position:relative}.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#ff6b79;right:8px;top:7px;border:1px solid white}.user-mini{display:flex;align-items:center;gap:9px;margin-left:3px}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#ffda9a,#ff9e88);display:grid;place-items:center;font-weight:900;color:#743b36}.user-mini b{font-size:12px;display:block}.user-mini small{font-size:10px;color:var(--muted)}
+.content{max-width:1500px;margin:auto;padding:28px 34px 60px}.welcome{background:linear-gradient(112deg,#172958 0%,#2449a7 60%,#4b83ed 100%);border-radius:24px;color:white;padding:27px 31px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:180px;box-shadow:0 16px 35px #233f8a25}.welcome:before,.welcome:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:260px;height:260px;right:11%;top:-150px}.welcome:after{width:350px;height:350px;right:-4%;top:40px}.welcome-copy{position:relative;z-index:1;max-width:570px}.eyebrow{font-size:10px;letter-spacing:2px;color:#b9d9ff;font-weight:800}.welcome h1{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:9px 0}.welcome p{color:#d5e2ff;margin:0;font-size:13px}.welcome-art{width:190px;height:145px;position:relative;z-index:1;flex-shrink:0}.welcome-art svg{width:100%;height:100%}.primary{background:linear-gradient(135deg,#4771ff,#315cf5);color:white;border-radius:11px;padding:11px 16px;font-weight:750;box-shadow:0 7px 17px #315cf533;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}.welcome .primary{background:#fff;color:#23449c;margin-top:17px;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0 24px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 5px 20px #152e6506}.stat-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:#eaf0ff}.stat:nth-child(2) .stat-icon{background:#e2f8f0}.stat:nth-child(3) .stat-icon{background:#fff2dc}.stat:nth-child(4) .stat-icon{background:#f2eaff}.stat strong{font-size:21px;display:block;line-height:1.1}.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:20px;align-items:start}.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.linkbtn{background:none;color:var(--blue);font-weight:700;font-size:12px;padding:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.composer{padding:17px;margin-bottom:20px}.compose-top{display:flex;gap:11px;align-items:center}.compose-top .avatar{width:42px;height:42px}.compose-top textarea{resize:vertical;min-height:42px;max-height:120px;flex:1;border:0;outline:0;background:#f5f7fc;border-radius:13px;padding:12px 14px;color:var(--text)}.compose-bottom{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0 53px}.toolset{display:flex;gap:7px;flex-wrap:wrap}.tool{background:transparent;color:#68748f;padding:7px 9px;border-radius:9px;font-size:11px}.tool:hover{background:#f1f4fb}.post{padding:18px;margin-bottom:14px}.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:39px;height:39px;border-radius:13px;background:#dce9ff;color:#254b9d;display:grid;place-items:center;font-weight:900}.post-avatar.gold{background:#ffedc8;color:#92600b}.post-head b{font-size:13px;display:block}.post-head small{font-size:10px;color:var(--muted)}.post-menu{margin-left:auto;background:transparent;color:#8791a7;font-size:20px}.tag{font-size:9px;background:#eaf0ff;color:#315cf5;padding:4px 8px;border-radius:20px;margin-left:5px;font-weight:800}.post-text{font-size:13px;line-height:1.7;margin:14px 0;color:#3e4962}.post-visual{border-radius:15px;overflow:hidden;background:linear-gradient(130deg,#e5f5ff,#dfe5ff);height:150px;display:flex;align-items:center;justify-content:center;position:relative}.post-visual svg{height:100%;max-width:100%}.post-visual .visual-label{position:absolute;left:18px;bottom:13px;font-size:11px;color:#254078;font-weight:800;background:#ffffffb8;padding:6px 10px;border-radius:9px}.post-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:11px 1px 8px;border-bottom:1px solid var(--line)}.post-actions{display:flex;gap:8px;padding-top:8px}.post-actions button{flex:1;background:transparent;color:#6b7690;padding:8px;border-radius:9px;font-size:11px;font-weight:700}.post-actions button:hover{background:#f3f6fc}.post-actions button.liked{color:#315cf5;background:#eef2ff}.commentbox{display:none;padding-top:10px}.commentbox.open{display:flex;gap:8px}.commentbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;font-size:12px}.commentbox button{background:#315cf5;color:white;border-radius:9px;padding:0 13px;font-size:11px}
+.rightcol .card{padding:17px;margin-bottom:16px}.event{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0;padding-bottom:0}.datebox{width:42px;height:45px;flex-shrink:0;border-radius:12px;background:#eef2ff;color:#315cf5;text-align:center;display:grid;align-content:center}.datebox b{font-size:16px;line-height:1}.datebox small{font-size:9px;font-weight:800}.event b{font-size:12px;display:block}.event small{font-size:10px;color:var(--muted)}.group{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.group:last-child{border:0}.group-icon{width:37px;height:37px;border-radius:12px;background:#e7f7f1;display:grid;place-items:center}.group b{font-size:11px;display:block}.group small{font-size:10px;color:var(--muted)}.group button{margin-left:auto;background:#eef2ff;color:#315cf5;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800}.resource{display:flex;gap:10px;align-items:center;padding:9px 0}.fileicon{width:35px;height:38px;background:#fff0e8;color:#d56d3e;border-radius:9px;display:grid;place-items:center}.resource b{font-size:11px;display:block}.resource small{font-size:10px;color:var(--muted)}
+.page{display:none}.page.active{display:block}.page-title{margin:0 0 18px}.page-title h1{font-size:25px;margin:0 0 4px}.page-title p{margin:0;color:var(--muted);font-size:12px}.gridcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.feature-card{padding:20px}.feature-card h3{font-size:15px;margin:10px 0 5px}.feature-card p{font-size:12px;color:var(--muted);margin:0 0 14px}.feature-emoji{width:43px;height:43px;background:#eef2ff;border-radius:14px;display:grid;place-items:center;font-size:21px}.tablewrap{overflow:auto}.grades{width:100%;border-collapse:collapse;font-size:12px}.grades th,.grades td{padding:13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.grades th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.grade-pill{background:#e5f8ef;color:#16875e;border-radius:20px;padding:4px 9px;font-weight:800}.notice{background:#fff8e8;color:#805c1c;border:1px solid #f6e6bf;padding:12px 14px;border-radius:12px;font-size:11px;margin:14px 0}.profile-banner{padding:25px;background:linear-gradient(110deg,#1c326d,#537df0);color:white;border-radius:20px;display:flex;align-items:center;gap:17px}.profile-big{width:65px;height:65px;border-radius:20px;background:#ffe1bd;color:#794b34;display:grid;place-items:center;font-size:25px;font-weight:900}.profile-banner h2{margin:0;font-size:20px}.profile-banner p{margin:3px 0 0;color:#d8e4ff;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172958;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
+body.dark{--bg:#0c1428;--card:#131f38;--text:#edf2ff;--muted:#9aa8c6;--line:#263653;--shadow:0 12px 34px #0003}body.dark .topbar{background:#111d34eF}body.dark .search input,body.dark .compose-top textarea{background:#1c2b49;color:white}body.dark .tool,body.dark .post-actions button{color:#aab7d3}body.dark .post-text{color:#d3def3}body.dark .post-actions button:hover,body.dark .tool:hover{background:#1d2d4c}body.dark .stat-icon{background:#25375c}body.dark .notice{background:#3a3020;color:#ffe2a2;border-color:#63502b}
+@media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.layout{grid-template-columns:minmax(0,1.4fr) minmax(235px,.8fr)}.content{padding:23px}.topbar{padding:0 23px}.stats{gap:10px}.stat{padding:14px}.welcome-art{width:145px}}
+@media(max-width:780px){.app{display:block}.sidebar{position:fixed;left:-260px;width:250px;transition:.25s;box-shadow:15px 0 35px #0003}.sidebar.open{left:0}.mobile-menu{display:inline-grid;place-items:center}.topbar{height:65px;padding:0 15px}.crumb{display:none}.search{width:min(220px,42vw)}.user-mini>div:last-child{display:none}.content{padding:18px 14px 40px}.welcome{padding:23px;min-height:160px}.welcome-art{width:105px;opacity:.9}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rightcol .card{margin:0}.gridcards{grid-template-columns:1fr}}
+@media(max-width:480px){.welcome-art{display:none}.welcome{min-height:0}.welcome h1{font-size:25px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.stat small{font-size:10px}.rightcol{grid-template-columns:1fr}.compose-bottom{margin-left:0}.tool{padding:7px 5px}.post{padding:14px}.top-actions{gap:7px}.search{width:40vw}.user-mini{display:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">🎓</div>
-    <div><strong>CARDILAS</strong><small>RÉSEAU SCOLAIRE</small></div>
-  </div>
-
-  <div class="nav-label">Espace principal</div>
+  <div class="brand"><div class="brandmark">C</div><div><strong>CARDILAS</strong><small>LE RÉSEAU DE NOTRE COLLÈGE</small></div></div>
+  <div class="navlabel">ESPACE PRINCIPAL</div>
   <nav class="nav">
-    <button class="active" data-page="home"><span class="nav-icon">⌂</span>Accueil</button>
-    <button data-page="messages"><span class="nav-icon">✉</span>Messagerie</button>
-    <button data-page="groups"><span class="nav-icon">♧</span>Groupes de classe</button>
-    <button data-page="courses"><span class="nav-icon">▤</span>Cours et exercices</button>
-    <button data-page="grades"><span class="nav-icon">▦</span>Notes et bulletins</button>
+    <button class="active" data-page="home"><span class="ico">⌂</span> Fil d’actualité</button>
+    <button data-page="classes"><span class="ico">▦</span> Mes classes</button>
+    <button data-page="messages"><span class="ico">✉</span> Messagerie <span class="count">2</span></button>
+    <button data-page="resources"><span class="ico">▤</span> Bibliothèque</button>
+    <button data-page="grades"><span class="ico">▧</span> Mes résultats</button>
+    <button data-page="calendar"><span class="ico">▦</span> Agenda scolaire</button>
   </nav>
-
-  <div class="nav-label">Mon espace</div>
+  <div class="navlabel">MON COMPTE</div>
   <nav class="nav">
-    <button data-page="profile"><span class="nav-icon">◉</span>Mon profil</button>
-    <button data-page="settings"><span class="nav-icon">⚙</span>Paramètres</button>
+    <button data-page="profile"><span class="ico">◉</span> Mon profil</button>
+    <button id="themeBtn"><span class="ico">☾</span> Mode sombre</button>
+    <button id="helpBtn"><span class="ico">?</span> Aide & sécurité</button>
   </nav>
-
-  <div class="sidebar-bottom">
-    <div class="profile-mini">
-      <div class="avatar">É</div>
-      <div><strong>Visiteur</strong><small>Mode démonstration</small></div>
-    </div>
-  </div>
+  <div class="side-bottom"><div class="school-chip"><div class="school-emblem">3</div><div><b>CEG 3 BOHICON</b><small>Communauté scolaire</small></div></div></div>
 </aside>
-
 <main>
 <header class="topbar">
-  <div class="top-actions">
-    <button class="mobile-menu" id="menu">☰</button>
-    <span class="top-title" id="page-title">Accueil</span>
-  </div>
-  <div class="top-actions">
-    <button id="theme" title="Changer le thème">◐</button>
-    <button title="Notifications">♧</button>
-  </div>
+  <div style="display:flex;align-items:center;gap:12px"><button class="roundbtn mobile-menu" id="menuBtn">☰</button><div class="crumb">CARDILAS <span style="color:#b5bfd1">/</span> <b id="crumb">Fil d’actualité</b></div></div>
+  <div class="top-actions"><div class="search"><span>⌕</span><input id="searchInput" placeholder="Rechercher dans CARDILAS…"></div><button class="roundbtn" id="notifBtn" aria-label="Notifications">♧<i class="dot"></i></button><div class="user-mini"><div class="avatar">É</div><div><b>Élève CARDILAS</b><small>Compte de démonstration</small></div></div></div>
 </header>
-
 <div class="content">
-
-<section class="page active" id="home">
-  <div class="welcome">
-    <h1>Bienvenue sur CARDILAS !</h1>
-    <p>Notre collège, notre communauté, notre réseau.
-    Apprenons et progressons ensemble.</p>
+<section class="page active" id="page-home">
+  <div class="welcome"><div class="welcome-copy"><div class="eyebrow">BIENVENUE DANS TON ESPACE</div><h1>Apprendre ensemble.<br>Grandir ensemble.</h1><p>Le collège se retrouve ici : partage, entraide, ressources et réussite scolaire.</p><button class="primary" onclick="navigate('classes')">Explorer ma communauté&nbsp; →</button></div>
+  <div class="welcome-art"><svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="116" cy="80" r="67" fill="#fff" fill-opacity=".12"/><rect x="40" y="47" width="120" height="87" rx="10" fill="#fff"/><path d="M50 60h100v64H50z" fill="#DDEAFF"/><path d="M100 60v64" stroke="#9BB8F9" stroke-width="3"/><path d="M61 74h27M61 83h27M112 74h27M112 83h27" stroke="#6F91E8" stroke-width="3" stroke-linecap="round"/><path d="M31 135h140" stroke="#C6E7FF" stroke-width="5" stroke-linecap="round"/><circle cx="177" cy="42" r="20" fill="#FFD58B"/><path d="M166 43c2-13 20-15 24-3" stroke="#8E5A3D" stroke-width="4" stroke-linecap="round"/><path d="M168 66c0-10 7-17 16-17s16 7 16 17v21h-32V66z" fill="#9CE3DD"/><path d="M176 86l-7 24m16-24 8 24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M29 34l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2 5-10z" fill="#FFE29E"/></svg></div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-icon">👥</div><div><strong>1 248</strong><small>Membres de la communauté</small></div></div>
+    <div class="stat"><div class="stat-icon">📚</div><div><strong>86</strong><small>Ressources partagées</small></div></div>
+    <div class="stat"><div class="stat-icon">🗓️</div><div><strong>04</strong><small>Événements à venir</small></div></div>
+    <div class="stat"><div class="stat-icon">✨</div><div><strong>16</strong><small>Espaces de classe</small></div></div>
   </div>
-
-  <div class="grid">
-    <div class="card stat"><strong>16</strong><span>Classes prévues</span></div>
-    <div class="card stat"><strong>2</strong><span>Semestres scolaires</span></div>
-    <div class="card stat"><strong>∞</strong><span>Possibilités d'apprendre</span></div>
-  </div>
-
-  <h2 class="section-title">Fil d'actualité</h2>
-  <div class="card post-form">
-    <div class="post-head">
-      <div class="avatar">É</div>
-      <strong>Partager avec la communauté</strong>
-    </div>
-    <textarea id="post-text" placeholder="Quoi de neuf au collège ?"></textarea>
-    <div style="display:flex;justify-content:flex-end;margin-top:10px">
-      <button class="primary" id="publish">Publier</button>
-    </div>
-  </div>
-  <div id="feed">
-    <article class="card">
-      <div class="post-head">
-        <div class="avatar">C</div>
-        <div><strong>Communauté CARDILAS</strong><small>Annonce de démonstration</small></div>
+  <div class="layout">
+    <div>
+      <div class="section-head"><div><h2>Le fil de la communauté</h2><p>Les nouvelles et les idées du collège.</p></div><button class="linkbtn" onclick="showToast('Tu consultes les publications récentes.')">Voir les nouveautés</button></div>
+      <div class="card composer"><div class="compose-top"><div class="avatar">É</div><textarea id="postText" placeholder="Qu’aimerais-tu partager avec la communauté ?"></textarea></div><div class="compose-bottom"><div class="toolset"><button class="tool" onclick="showToast('Ajout de photo : disponible après connexion au stockage sécurisé.')">▧ Photo</button><button class="tool" onclick="showToast('Les ressources pédagogiques seront reliées à la bibliothèque.')">▤ Ressource</button><button class="tool" onclick="showToast('Pense à respecter les autres dans tes publications.')">♡ Encouragement</button></div><button class="primary" onclick="publishPost()">Publier</button></div></div>
+      <div id="posts">
+        <article class="card post" data-search="club sciences exposition expériences journée scientifique"><div class="post-head"><div class="post-avatar">🧪</div><div><b>Club des sciences <span class="tag">CLUB</span></b><small>Communauté scolaire · Il y a 2 h</small></div><button class="post-menu">···</button></div><p class="post-text">La curiosité est le début de toutes les découvertes ! 🔬 Le club prépare une petite exposition scientifique. Venez partager vos idées et vos expériences préférées. Tout le monde peut participer.</p><div class="post-visual"><svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="35" r="70" fill="#fff" opacity=".5"/><circle cx="500" cy="145" r="110" fill="#b9c9ff" opacity=".45"/><path d="M240 35h55v13l-10 12v62a24 24 0 0 1-24 24h-12a24 24 0 0 1-24-24V60l-10-12V35h25" fill="#fff" stroke="#6486d9" stroke-width="4"/><path d="M226 91h70v31a24 24 0 0 1-24 24h-22a24 24 0 0 1-24-24V91z" fill="#70cfc3"/><circle cx="246" cy="111" r="5" fill="#fff"/><circle cx="268" cy="124" r="4" fill="#fff"/><path d="M330 55l42 73h-84z" fill="#ffcf80" stroke="#d59c48" stroke-width="3"/><path d="M330 78v25" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="115" r="3" fill="#fff"/></svg><span class="visual-label">EXPLORER · EXPÉRIMENTER · PARTAGER</span></div><div class="post-meta"><span class="likes-count">♥ 24 encouragements</span><span>8 commentaires</span></div><div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">♡ Encourager</button><button onclick="toggleComment(this)">▢ Commenter</button><button onclick="showToast('Lien de publication copié dans cette démonstration.')">↗ Partager</button></div><div class="commentbox"><input placeholder="Écrire un commentaire respectueux…"><button onclick="sendComment(this)">Envoyer</button></div></article>
+        <article class="card post" data-search="bibliothèque mathématiques fiche révision seconde exercices"><div class="post-head"><div class="post-avatar gold">📘</div><div><b>Bibliothèque pédagogique <span class="tag">RESSOURCE</span></b><small>Espace éducatif · Hier</small></div><button class="post-menu">···</button></div><p class="post-text">Une nouvelle fiche de révision est disponible dans la bibliothèque : <b>Les bases de la démonstration en mathématiques.</b> Un bon support pour s'entraîner pas à pas. 📖</p><div class="post-meta"><span>♥ 41 encouragements</span><span>12 commentaires</span></div><div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">♡ Encourager</button><button onclick="toggleComment(this)">▢ Commenter</button><button onclick="navigate('resources')">↗ Ouvrir la bibliothèque</button></div><div class="commentbox"><input placeholder="Écrire un commentaire respectueux…"><button onclick="sendComment(this)">Envoyer</button></div></article>
       </div>
-      <div class="post-content">Bienvenue dans le futur espace scolaire du CEG 3 BOHICON ! Ici, nous pourrons partager des informations, des ressources et des actualités du collège.</div>
-      <div class="post-actions"><button>♡ J'aime</button><button>Commenter</button></div>
-    </article>
-  </div>
-  <div class="notice">Version de démonstration : les publications sont temporaires et ne sont pas encore enregistrées dans Supabase.</div>
-</section>
-
-<section class="page" id="messages">
-  <h2 class="section-title">Messagerie</h2>
-  <div class="card">
-    <div class="item"><div class="item-icon">✉</div><div><strong>Messagerie scolaire</strong><small>Les conversations seront disponibles après connexion sécurisée.</small></div></div>
-    <p class="empty">Aucune conversation pour le moment.</p>
+    </div>
+    <aside class="rightcol">
+      <div class="card"><div class="section-head"><div><h2>À ne pas manquer</h2><p>La vie du collège</p></div><span>📅</span></div><div class="event"><div class="datebox"><b>22</b><small>DÉC.</small></div><div><b>Vacances de fin d’année</b><small>Calendrier scolaire</small></div></div><div class="event"><div class="datebox"><b>05</b><small>JAN.</small></div><div><b>Reprise des cours</b><small>Selon le calendrier officiel</small></div></div><div class="event"><div class="datebox"><b>12</b><small>JAN.</small></div><div><b>Semaine de lecture</b><small>Bibliothèque · À confirmer</small></div></div></div>
+      <div class="card"><div class="section-head"><div><h2>Mes espaces</h2><p>Retrouve ta classe</p></div><button class="linkbtn" onclick="navigate('classes')">Tout voir</button></div><div class="group"><div class="group-icon">📐</div><div><b>Mathématiques</b><small>2nde C · 28 membres</small></div><button onclick="showToast('Espace de démonstration ouvert.')">Ouvrir</button></div><div class="group"><div class="group-icon">🌍</div><div><b>Culture & langues</b><small>Communauté · 42 membres</small></div><button onclick="showToast('Espace de démonstration ouvert.')">Ouvrir</button></div></div>
+      <div class="card"><div class="section-head"><div><h2>À réviser</h2><p>Ressources populaires</p></div></div><div class="resource"><div class="fileicon">PDF</div><div><b>Fiche · Fonctions</b><small>Mathématiques · 2nde</small></div></div><div class="resource"><div class="fileicon" style="background:#e9f8ef;color:#249b68">DOC</div><div><b>Méthode de rédaction</b><small>Français · Tous niveaux</small></div></div></div>
+    </aside>
   </div>
 </section>
-
-<section class="page" id="groups">
-  <h2 class="section-title">Groupes de classe</h2>
-  <div class="card">
-    <p>Retrouve les espaces de travail organisés par classe.</p>
-    <div class="item"><div class="item-icon">👥</div><div><strong>Groupes de 6e à Terminale</strong><small>16 classes prévues dans CARDILAS</small></div><span class="tag">Prévu</span></div>
-    <div class="notice">Les groupes seront accessibles après la mise en place des comptes et des autorisations.</div>
-  </div>
-</section>
-
-<section class="page" id="courses">
-  <h2 class="section-title">Cours et exercices</h2>
-  <div class="card">
-    <div class="item"><div class="item-icon">📘</div><div><strong>Cours</strong><small>Documents pédagogiques par classe et matière.</small></div></div>
-    <div class="item"><div class="item-icon">✏️</div><div><strong>Exercices</strong><small>Entraînements et devoirs scolaires.</small></div></div>
-    <div class="item"><div class="item-icon">📄</div><div><strong>Documents</strong><small>Ressources partagées par les enseignants.</small></div></div>
-    <div class="notice">Les ressources seront reliées à Supabase après configuration des accès.</div>
-  </div>
-</section>
-
-<section class="page" id="grades">
-  <h2 class="section-title">Notes et bulletins</h2>
-  <div class="card">
-    <h3>Mon espace scolaire</h3>
-    <p>Les notes officielles seront visibles uniquement après publication par les enseignants.</p>
-    <div class="item"><div class="item-icon">📝</div><div><strong>Notes personnelles</strong><small>Un espace de suivi personnel.</small></div></div>
-    <div class="item"><div class="item-icon">📊</div><div><strong>Moyennes semestrielles</strong><small>Calculs selon les coefficients configurés.</small></div></div>
-    <div class="item"><div class="item-icon">🎓</div><div><strong>Bulletins scolaires</strong><small>Consultation après publication officielle.</small></div></div>
-    <div class="notice">Aucune vraie note n'est affichée dans cette démonstration.</div>
-  </div>
-</section>
-
-<section class="page" id="profile">
-  <h2 class="section-title">Mon profil</h2>
-  <div class="card">
-    <div class="avatar" style="width:65px;height:65px;font-size:25px">?</div>
-    <h3>Profil visiteur</h3>
-    <p>Ton profil élève ou professeur sera créé lors de l'inscription.</p>
-    <span class="tag">Non connecté</span>
-  </div>
-</section>
-
-<section class="page" id="settings">
-  <h2 class="section-title">Paramètres</h2>
-  <div class="card">
-    <div class="item"><div class="item-icon">◐</div><div><strong>Apparence</strong><small>Choisis le thème clair ou sombre avec le bouton en haut.</small></div></div>
-    <div class="item"><div class="item-icon">🔐</div><div><strong>Confidentialité</strong><small>Les paramètres de sécurité seront configurés avant l'ouverture des comptes.</small></div></div>
-  </div>
-</section>
-
+<section class="page" id="page-classes"><div class="page-title"><h1>Mes classes & communautés</h1><p>Des espaces pour apprendre, s'entraider et faire avancer les projets.</p></div><div class="gridcards" id="classCards"></div></section>
+<section class="page" id="page-messages"><div class="page-title"><h1>Messagerie</h1><p>Un espace de démonstration pour les échanges scolaires encadrés.</p></div><div class="card feature-card"><div class="feature-emoji">💬</div><h3>La messagerie CARDILAS</h3><p>Les conversations privées nécessitent une connexion, des règles de sécurité et des autorisations adaptées aux élèves. Cette maquette ne transmet aucun message.</p><button class="primary" onclick="showToast('La messagerie réelle sera activée après configuration sécurisée.')">Compris</button></div></section>
+<section class="page" id="page-resources"><div class="page-title"><h1>Bibliothèque pédagogique</h1><p>Retrouve les cours, exercices et documents partagés par la communauté éducative.</p></div><div class="gridcards"><div class="card feature-card"><div class="feature-emoji">📐</div><h3>Mathématiques</h3><p>Fiches de cours, exercices et méthodes de résolution.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div><div class="card feature-card"><div class="feature-emoji">🧬</div><h3>Sciences</h3><p>SVT, physique-chimie et activités expérimentales.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div><div class="card feature-card"><div class="feature-emoji">📖</div><h3>Langues & lettres</h3><p>Français, anglais, expression et lecture.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div><div class="card feature-card"><div class="feature-emoji">💻</div><h3>Informatique</h3><p>Culture numérique, programmation et sécurité en ligne.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div></div></section>
+<section class="page" id="page-grades"><div class="page-title"><h1>Mes résultats scolaires</h1><p>Un aperçu pédagogique de la présentation des notes.</p></div><div class="notice">⚠️ Ces notes sont fictives et servent uniquement à montrer l'interface. Aucun résultat officiel n'est consulté ici.</div><div class="card feature-card"><div class="section-head"><div><h2>Semestre 1 · Démonstration</h2><p>Exemple de relevé sur 20</p></div><span class="grade-pill">Moyenne : 14,25 / 20</span></div><div class="tablewrap"><table class="grades"><thead><tr><th>Matière</th><th>Note</th><th>Coefficient</th><th>Statut</th></tr></thead><tbody><tr><td>Mathématiques</td><td>15,00</td><td>5</td><td><span class="grade-pill">Exemple</span></td></tr><tr><td>Physique-Chimie</td><td>13,50</td><td>4</td><td><span class="grade-pill">Exemple</span></td></tr><tr><td>SVT</td><td>14,00</td><td>3</td><td><span class="grade-pill">Exemple</span></td></tr><tr><td>Français</td><td>14,50</td><td>3</td><td><span class="grade-pill">Exemple</span></td></tr></tbody></table></div></div></section>
+<section class="page" id="page-calendar"><div class="page-title"><h1>Agenda scolaire</h1><p>Les rendez-vous et temps forts de la communauté.</p></div><div class="card feature-card"><div class="event"><div class="datebox"><b>22</b><small>DÉC.</small></div><div><b>Vacances de fin d’année</b><small>Calendrier scolaire · Date illustrative</small></div></div><div class="event"><div class="datebox"><b>05</b><small>JAN.</small></div><div><b>Reprise des cours</b><small>À confirmer par l'établissement</small></div></div><div class="event"><div class="datebox"><b>12</b><small>JAN.</small></div><div><b>Semaine de lecture</b><small>Bibliothèque · Événement de démonstration</small></div></div></div></section>
+<section class="page" id="page-profile"><div class="page-title"><h1>Mon profil</h1><p>Ton identité au sein de la communauté CARDILAS.</p></div><div class="profile-banner"><div class="profile-big">É</div><div><h2>Élève CARDILAS</h2><p>Compte de démonstration · CEG 3 BOHICON</p></div></div><div class="card feature-card" style="margin-top:16px"><h3>Un espace sûr pour tous</h3><p>Protège tes informations personnelles. Ne partage jamais ton mot de passe, ton adresse ou des informations privées dans une publication.</p><button class="primary" onclick="showToast('Les paramètres de compte seront reliés à l’authentification sécurisée.')">Paramètres du compte</button></div></section>
 </div>
 </main>
 </div>
-
+<div class="toast" id="toast"></div>
 <script>
-const titles={
- home:"Accueil",messages:"Messagerie",groups:"Groupes de classe",
- courses:"Cours et exercices",grades:"Notes et bulletins",
- profile:"Mon profil",settings:"Paramètres"
-};
-
-function openPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelector('[data-page="'+id+'"]').classList.add("active");
- document.getElementById("page-title").textContent=titles[id];
- document.getElementById("sidebar").classList.remove("open");
-}
-document.querySelectorAll("[data-page]").forEach(button=>{
- button.addEventListener("click",()=>openPage(button.dataset.page));
-});
-
-document.getElementById("menu").addEventListener("click",()=>{
- document.getElementById("sidebar").classList.toggle("open");
-});
-
-document.getElementById("theme").addEventListener("click",()=>{
- document.body.classList.toggle("dark");
-});
-
-document.getElementById("publish").addEventListener("click",()=>{
- const field=document.getElementById("post-text");
- const text=field.value.trim();
- if(!text){alert("Écris un message avant de publier.");return;}
- const article=document.createElement("article");
- article.className="card";
- const head=document.createElement("div");
- head.className="post-head";
- const avatar=document.createElement("div");
- avatar.className="avatar";
- avatar.textContent="V";
- const identity=document.createElement("div");
- const name=document.createElement("strong");
- name.textContent="Visiteur";
- const date=document.createElement("small");
- date.textContent="Publication de démonstration · à l'instant";
- identity.append(name,date);
- head.append(avatar,identity);
- const content=document.createElement("div");
- content.className="post-content";
- content.textContent=text;
- article.append(head,content);
- document.getElementById("feed").prepend(article);
- field.value="";
-});
+const pageNames={home:"Fil d’actualité",classes:"Mes classes",messages:"Messagerie",resources:"Bibliothèque",grades:"Mes résultats",calendar:"Agenda scolaire",profile:"Mon profil"};
+function navigate(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const page=document.getElementById("page-"+name);if(page)page.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("crumb").textContent=pageNames[name]||"CARDILAS";document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+let toastTimer;function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");showToast(document.body.classList.contains("dark")?"Mode sombre activé.":"Mode clair activé.")});
+document.getElementById("notifBtn").addEventListener("click",()=>showToast("Tu es à jour : aucune nouvelle notification dans cette démonstration."));
+document.getElementById("helpBtn").addEventListener("click",()=>showToast("Respect, confidentialité et signalement : les règles de sécurité seront intégrées avant l'ouverture."));
+function toggleLike(btn){btn.classList.toggle("liked");btn.textContent=btn.classList.contains("liked")?"♥ Encouragé":"♡ Encourager";const count=btn.closest(".post").querySelector(".likes-count");if(count){let n=parseInt((count.textContent.match(/\d+/)||["0"])[0]);count.textContent="♥ "+(n+(btn.classList.contains("liked")?1:-1))+" encouragements";}}
+function toggleComment(btn){const box=btn.closest(".post").querySelector(".commentbox");box.classList.toggle("open");if(box.classList.contains("open"))box.querySelector("input").focus()}
+function sendComment(btn){const input=btn.previousElementSibling;if(!input.value.trim())return showToast("Écris un commentaire avant de l’envoyer.");const post=btn.closest(".post");let comments=post.querySelector(".local-comments");if(!comments){comments=document.createElement("div");comments.className="local-comments";comments.style.cssText="font-size:11px;color:#65718c;padding:9px 2px 0";post.querySelector(".commentbox").after(comments)}const item=document.createElement("p");item.style.margin="5px 0";item.textContent="Élève CARDILAS : "+input.value.trim();comments.appendChild(item);input.value="";showToast("Commentaire ajouté localement à la démonstration.")}
+function publishPost(){const input=document.getElementById("postText");const text=input.value.trim();if(!text)return showToast("Écris quelque chose avant de publier.");const article=document.createElement("article");article.className="card post";article.dataset.search=text.toLowerCase();const head=document.createElement("div");head.className="post-head";head.innerHTML='<div class="post-avatar">É</div><div><b>Élève CARDILAS <span class="tag">NOUVEAU</span></b><small>À l’instant · Publication locale</small></div>';const p=document.createElement("p");p.className="post-text";p.textContent=text;const meta=document.createElement("div");meta.className="post-meta";meta.innerHTML="<span class='likes-count'>♥ 0 encouragement</span><span>0 commentaire</span>";const actions=document.createElement("div");actions.className="post-actions";actions.innerHTML='<button class="like-btn" onclick="toggleLike(this)">♡ Encourager</button><button onclick="toggleComment(this)">▢ Commenter</button><button onclick="showToast(&quot;Partage disponible dans la version connectée.&quot;)">↗ Partager</button>';const box=document.createElement("div");box.className="commentbox";box.innerHTML='<input placeholder="Écrire un commentaire respectueux…"><button onclick="sendComment(this)">Envoyer</button>';article.append(head,p,meta,actions,box);document.getElementById("posts").prepend(article);input.value="";showToast("Publication ajoutée à ce navigateur. Elle n’est pas encore visible par les autres élèves.");}
+document.getElementById("searchInput").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#posts .post").forEach(p=>p.style.display=(p.innerText.toLowerCase().includes(q)?"":"none"))});
+const classData=[["6e","🌱","Découvrir et progresser"],["5e","🧭","Apprendre avec méthode"],["4e","🚀","Construire ses connaissances"],["3e","🎓","Préparer le BEPC"],["2nde A","📚","Espace de classe"],["2nde B","📚","Espace de classe"],["2nde C","📐","Sciences et raisonnement"],["2nde D","📚","Espace de classe"],["1ère A","📖","Espace de classe"],["1ère B","📖","Espace de classe"],["1ère C","🧪","Espace de classe"],["1ère D","📖","Espace de classe"],["Terminale A","🎯","Préparer le BAC"],["Terminale B","🎯","Préparer le BAC"],["Terminale C","🔬","Préparer le BAC C"],["Terminale D","🧬","Préparer le BAC D"]];
+document.getElementById("classCards").innerHTML=classData.map(c=>`<div class="card feature-card"><div class="feature-emoji">${c[1]}</div><h3>${c[0]}</h3><p>${c[2]} · Espace de classe</p><button class="primary" onclick="showToast('Espace ${c[0]} : bientôt connecté aux comptes autorisés.')">Découvrir l’espace</button></div>`).join("");
 </script>
 </body>
 </html>
