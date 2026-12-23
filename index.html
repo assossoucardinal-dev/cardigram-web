@@ -1,106 +1,695 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d45">
-<title>CARDILAS — Notre collège, notre communauté, notre réseau.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b70">
+<title>CARDILAS - CEG 3 BOHICON</title>
 <style>
-:root{--navy:#101d45;--navy2:#172958;--blue:#315cf5;--blue2:#6d8cff;--cyan:#dff5ff;--bg:#f3f6fc;--card:#fff;--text:#17213b;--muted:#75809a;--line:#e8edf6;--green:#18a979;--shadow:0 12px 34px rgba(24,45,91,.08);--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
-.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{background:linear-gradient(180deg,#101d45,#182b5b);color:#fff;padding:26px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#8ce5ff,#5574ff);display:grid;place-items:center;color:#12214d;font-weight:950;font-size:20px;box-shadow:0 8px 20px #07133366}.brand strong{font-size:21px;letter-spacing:1.5px}.brand small{display:block;color:#aebce4;font-size:10px;letter-spacing:.3px;margin-top:-3px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#8798c7;padding:12px 13px 8px;font-weight:800}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#cbd5f1;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:13px;font-weight:600;transition:.2s}.nav button:hover,.nav button.active{background:#ffffff17;color:white}.nav button.active{box-shadow:inset 3px 0 #83dfff}.ico{width:20px;text-align:center;font-size:17px}.nav .count{margin-left:auto;background:#ffce70;color:#4b3510;border-radius:20px;padding:1px 7px;font-size:10px}.side-bottom{margin-top:auto}.school-chip{border:1px solid #ffffff20;background:#ffffff0c;padding:13px;border-radius:15px;display:flex;gap:10px;align-items:center}.school-emblem{width:35px;height:35px;border-radius:11px;background:#d9f3ff;color:#17316c;display:grid;place-items:center;font-weight:900}.school-chip b{font-size:12px;display:block}.school-chip small{color:#aebce4;font-size:10px}
-main{min-width:0}.topbar{height:78px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}.top-actions{display:flex;align-items:center;gap:13px}.search{width:min(270px,28vw);position:relative}.search input{width:100%;background:#f3f6fc;border:1px solid transparent;border-radius:12px;padding:10px 13px 10px 36px;outline:none}.search input:focus{border-color:#9bb0ff;background:white}.search span{position:absolute;left:12px;top:8px;color:#8490aa}.roundbtn{width:39px;height:39px;border-radius:13px;background:#f3f6fc;color:#34415f;position:relative}.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#ff6b79;right:8px;top:7px;border:1px solid white}.user-mini{display:flex;align-items:center;gap:9px;margin-left:3px}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#ffda9a,#ff9e88);display:grid;place-items:center;font-weight:900;color:#743b36}.user-mini b{font-size:12px;display:block}.user-mini small{font-size:10px;color:var(--muted)}
-.content{max-width:1500px;margin:auto;padding:28px 34px 60px}.welcome{background:linear-gradient(112deg,#172958 0%,#2449a7 60%,#4b83ed 100%);border-radius:24px;color:white;padding:27px 31px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:180px;box-shadow:0 16px 35px #233f8a25}.welcome:before,.welcome:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:260px;height:260px;right:11%;top:-150px}.welcome:after{width:350px;height:350px;right:-4%;top:40px}.welcome-copy{position:relative;z-index:1;max-width:570px}.eyebrow{font-size:10px;letter-spacing:2px;color:#b9d9ff;font-weight:800}.welcome h1{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:9px 0}.welcome p{color:#d5e2ff;margin:0;font-size:13px}.welcome-art{width:190px;height:145px;position:relative;z-index:1;flex-shrink:0}.welcome-art svg{width:100%;height:100%}.primary{background:linear-gradient(135deg,#4771ff,#315cf5);color:white;border-radius:11px;padding:11px 16px;font-weight:750;box-shadow:0 7px 17px #315cf533;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}.welcome .primary{background:#fff;color:#23449c;margin-top:17px;box-shadow:none}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0 24px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 5px 20px #152e6506}.stat-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:#eaf0ff}.stat:nth-child(2) .stat-icon{background:#e2f8f0}.stat:nth-child(3) .stat-icon{background:#fff2dc}.stat:nth-child(4) .stat-icon{background:#f2eaff}.stat strong{font-size:21px;display:block;line-height:1.1}.stat small{color:var(--muted);font-size:11px}
-.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:20px;align-items:start}.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.linkbtn{background:none;color:var(--blue);font-weight:700;font-size:12px;padding:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.composer{padding:17px;margin-bottom:20px}.compose-top{display:flex;gap:11px;align-items:center}.compose-top .avatar{width:42px;height:42px}.compose-top textarea{resize:vertical;min-height:42px;max-height:120px;flex:1;border:0;outline:0;background:#f5f7fc;border-radius:13px;padding:12px 14px;color:var(--text)}.compose-bottom{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0 53px}.toolset{display:flex;gap:7px;flex-wrap:wrap}.tool{background:transparent;color:#68748f;padding:7px 9px;border-radius:9px;font-size:11px}.tool:hover{background:#f1f4fb}.post{padding:18px;margin-bottom:14px}.post-head{display:flex;align-items:center;gap:10px}.post-avatar{width:39px;height:39px;border-radius:13px;background:#dce9ff;color:#254b9d;display:grid;place-items:center;font-weight:900}.post-avatar.gold{background:#ffedc8;color:#92600b}.post-head b{font-size:13px;display:block}.post-head small{font-size:10px;color:var(--muted)}.post-menu{margin-left:auto;background:transparent;color:#8791a7;font-size:20px}.tag{font-size:9px;background:#eaf0ff;color:#315cf5;padding:4px 8px;border-radius:20px;margin-left:5px;font-weight:800}.post-text{font-size:13px;line-height:1.7;margin:14px 0;color:#3e4962}.post-visual{border-radius:15px;overflow:hidden;background:linear-gradient(130deg,#e5f5ff,#dfe5ff);height:150px;display:flex;align-items:center;justify-content:center;position:relative}.post-visual svg{height:100%;max-width:100%}.post-visual .visual-label{position:absolute;left:18px;bottom:13px;font-size:11px;color:#254078;font-weight:800;background:#ffffffb8;padding:6px 10px;border-radius:9px}.post-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:11px 1px 8px;border-bottom:1px solid var(--line)}.post-actions{display:flex;gap:8px;padding-top:8px}.post-actions button{flex:1;background:transparent;color:#6b7690;padding:8px;border-radius:9px;font-size:11px;font-weight:700}.post-actions button:hover{background:#f3f6fc}.post-actions button.liked{color:#315cf5;background:#eef2ff}.commentbox{display:none;padding-top:10px}.commentbox.open{display:flex;gap:8px}.commentbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;font-size:12px}.commentbox button{background:#315cf5;color:white;border-radius:9px;padding:0 13px;font-size:11px}
-.rightcol .card{padding:17px;margin-bottom:16px}.event{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0;padding-bottom:0}.datebox{width:42px;height:45px;flex-shrink:0;border-radius:12px;background:#eef2ff;color:#315cf5;text-align:center;display:grid;align-content:center}.datebox b{font-size:16px;line-height:1}.datebox small{font-size:9px;font-weight:800}.event b{font-size:12px;display:block}.event small{font-size:10px;color:var(--muted)}.group{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.group:last-child{border:0}.group-icon{width:37px;height:37px;border-radius:12px;background:#e7f7f1;display:grid;place-items:center}.group b{font-size:11px;display:block}.group small{font-size:10px;color:var(--muted)}.group button{margin-left:auto;background:#eef2ff;color:#315cf5;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800}.resource{display:flex;gap:10px;align-items:center;padding:9px 0}.fileicon{width:35px;height:38px;background:#fff0e8;color:#d56d3e;border-radius:9px;display:grid;place-items:center}.resource b{font-size:11px;display:block}.resource small{font-size:10px;color:var(--muted)}
-.page{display:none}.page.active{display:block}.page-title{margin:0 0 18px}.page-title h1{font-size:25px;margin:0 0 4px}.page-title p{margin:0;color:var(--muted);font-size:12px}.gridcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.feature-card{padding:20px}.feature-card h3{font-size:15px;margin:10px 0 5px}.feature-card p{font-size:12px;color:var(--muted);margin:0 0 14px}.feature-emoji{width:43px;height:43px;background:#eef2ff;border-radius:14px;display:grid;place-items:center;font-size:21px}.tablewrap{overflow:auto}.grades{width:100%;border-collapse:collapse;font-size:12px}.grades th,.grades td{padding:13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.grades th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.grade-pill{background:#e5f8ef;color:#16875e;border-radius:20px;padding:4px 9px;font-weight:800}.notice{background:#fff8e8;color:#805c1c;border:1px solid #f6e6bf;padding:12px 14px;border-radius:12px;font-size:11px;margin:14px 0}.profile-banner{padding:25px;background:linear-gradient(110deg,#1c326d,#537df0);color:white;border-radius:20px;display:flex;align-items:center;gap:17px}.profile-big{width:65px;height:65px;border-radius:20px;background:#ffe1bd;color:#794b34;display:grid;place-items:center;font-size:25px;font-weight:900}.profile-banner h2{margin:0;font-size:20px}.profile-banner p{margin:3px 0 0;color:#d8e4ff;font-size:12px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172958;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
-body.dark{--bg:#0c1428;--card:#131f38;--text:#edf2ff;--muted:#9aa8c6;--line:#263653;--shadow:0 12px 34px #0003}body.dark .topbar{background:#111d34eF}body.dark .search input,body.dark .compose-top textarea{background:#1c2b49;color:white}body.dark .tool,body.dark .post-actions button{color:#aab7d3}body.dark .post-text{color:#d3def3}body.dark .post-actions button:hover,body.dark .tool:hover{background:#1d2d4c}body.dark .stat-icon{background:#25375c}body.dark .notice{background:#3a3020;color:#ffe2a2;border-color:#63502b}
-@media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.layout{grid-template-columns:minmax(0,1.4fr) minmax(235px,.8fr)}.content{padding:23px}.topbar{padding:0 23px}.stats{gap:10px}.stat{padding:14px}.welcome-art{width:145px}}
-@media(max-width:780px){.app{display:block}.sidebar{position:fixed;left:-260px;width:250px;transition:.25s;box-shadow:15px 0 35px #0003}.sidebar.open{left:0}.mobile-menu{display:inline-grid;place-items:center}.topbar{height:65px;padding:0 15px}.crumb{display:none}.search{width:min(220px,42vw)}.user-mini>div:last-child{display:none}.content{padding:18px 14px 40px}.welcome{padding:23px;min-height:160px}.welcome-art{width:105px;opacity:.9}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rightcol .card{margin:0}.gridcards{grid-template-columns:1fr}}
-@media(max-width:480px){.welcome-art{display:none}.welcome{min-height:0}.welcome h1{font-size:25px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.stat small{font-size:10px}.rightcol{grid-template-columns:1fr}.compose-bottom{margin-left:0}.tool{padding:7px 5px}.post{padding:14px}.top-actions{gap:7px}.search{width:40vw}.user-mini{display:none}}
+:root{
+--blue:#1746a2;--deep:#071b50;--gold:#ffc83d;
+--bg:#f1f4fb;--card:#fff;--txt:#172443;--muted:#78849c;
+--line:#e4e9f2;--shadow:0 10px 30px #102b7012
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,sans-serif}
+body.dark{--bg:#101827;--card:#1b2940;--txt:#f2f5ff;--muted:#aebbd0;--line:#34435d;--shadow:0 10px 30px #0003}
+body.purple{--blue:#7839bc;--deep:#32145e}
+body.green{--blue:#078064;--deep:#064c3b}
+body.orange{--blue:#d76a18;--deep:#71350b}
+body.pink{--blue:#c23d82;--deep:#671a4c}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topbar{
+height:68px;background:var(--card);display:flex;align-items:center;
+justify-content:space-between;padding:0 20px;position:sticky;top:0;
+z-index:10;box-shadow:var(--shadow)
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:22px;font-weight:900}
+.logo{
+width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+background:linear-gradient(135deg,#1648ad,#061741);color:white;
+border:2px solid var(--gold);font-weight:900;box-shadow:0 4px 14px #1746a255
+}
+.top-actions{display:flex;gap:8px}
+.iconbtn{background:var(--bg);color:var(--txt);border:0;border-radius:12px;padding:11px}
+.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;padding:20px}
+.sidebar{background:var(--card);padding:16px;border-radius:20px;height:max-content;position:sticky;top:88px;box-shadow:var(--shadow)}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--txt);padding:12px;border-radius:12px;text-align:left;margin:3px 0;font-weight:700}
+.navbtn:hover,.navbtn.active{background:#1746a218;color:var(--blue)}
+.navbtn span{font-size:19px;width:25px}
+main{min-width:0}
+.hero{background:linear-gradient(120deg,#071b50,#1746a2 65%,#5291ee);color:white;padding:28px;border-radius:23px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero h1{font-size:30px;margin:12px 0}
+.hero p{line-height:1.6;color:#e4edff;max-width:650px}
+.hero:after{content:"✦  ★  ✧  ✦";position:absolute;right:15px;bottom:10px;font-size:35px;color:#ffdc75}
+.pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff20;border-radius:30px;padding:7px 12px;font-size:12px}
+.gold{color:var(--gold)}
+.section-title{font-size:21px;margin:24px 0 13px}
+.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.stat strong{display:block;color:var(--blue);font-size:26px;margin-top:9px}
+.stat small,.muted{color:var(--muted)}
+.btn{border:0;background:var(--blue);color:white;border-radius:11px;padding:11px 16px;font-weight:700}
+.btn.goldbtn{background:linear-gradient(120deg,#ffe17c,#efa900);color:#302000}
+.btn.light{background:var(--bg);color:var(--blue);border:1px solid var(--line)}
+.btn.danger{background:#bd3045}
+.btn.full{width:100%}
+input,select,textarea{
+width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);
+background:var(--bg);color:var(--txt);margin:6px 0 13px;outline:none
+}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;font-weight:bold;color:var(--muted)}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#1746a2,#8eb8ff);color:white;font-weight:bold}
+.posthead{display:flex;align-items:center;gap:10px}
+.postbg{padding:25px;border-radius:14px;color:white;font-size:20px;font-weight:bold;text-align:center;min-height:100px;display:grid;place-items:center;overflow-wrap:anywhere;margin:12px 0}
+.actions{display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.actions button{border:0;background:var(--bg);color:var(--txt);border-radius:9px;padding:9px 12px}
+.colors{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.colorpick{height:30px;width:30px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--line)}
+.badge{display:inline-block;background:#ffc83d22;color:#a87300;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.auth{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at top right,#4385e8,#071b50 70%)}
+.authbox{width:min(490px,100%);background:var(--card);padding:27px;border-radius:24px;box-shadow:0 25px 80px #0005}
+.authbrand{text-align:center;margin-bottom:20px}
+.authbrand .logo{width:75px;height:75px;font-size:25px;margin:auto}
+.authbrand h1{color:var(--blue);margin:12px 0 5px}
+.tabs{display:flex;gap:5px;background:var(--bg);padding:5px;border-radius:12px;margin:16px 0}
+.tabs button{flex:1;padding:11px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:bold}
+.tabs button.active{background:var(--blue);color:white}
+.bottomnav{display:none}
+.modal{position:fixed;inset:0;background:#06132bd9;z-index:30;display:grid;place-items:center;padding:15px}
+.modalbox{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:20px;padding:21px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:450px}
+td,th{padding:11px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+th{color:var(--blue)}
+.story{display:inline-grid;justify-items:center;gap:6px;min-width:75px}
+.story .avatar{border:3px solid #e5ae28}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr;padding:12px;padding-bottom:85px}
+.sidebar{display:none}
+.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:12;background:var(--card);justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0001}
+.bottomnav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}
+.bottomnav span{font-size:20px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}.brand{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brandmark">C</div><div><strong>CARDILAS</strong><small>LE RÉSEAU DE NOTRE COLLÈGE</small></div></div>
-  <div class="navlabel">ESPACE PRINCIPAL</div>
-  <nav class="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span> Fil d’actualité</button>
-    <button data-page="classes"><span class="ico">▦</span> Mes classes</button>
-    <button data-page="messages"><span class="ico">✉</span> Messagerie <span class="count">2</span></button>
-    <button data-page="resources"><span class="ico">▤</span> Bibliothèque</button>
-    <button data-page="grades"><span class="ico">▧</span> Mes résultats</button>
-    <button data-page="calendar"><span class="ico">▦</span> Agenda scolaire</button>
-  </nav>
-  <div class="navlabel">MON COMPTE</div>
-  <nav class="nav">
-    <button data-page="profile"><span class="ico">◉</span> Mon profil</button>
-    <button id="themeBtn"><span class="ico">☾</span> Mode sombre</button>
-    <button id="helpBtn"><span class="ico">?</span> Aide & sécurité</button>
-  </nav>
-  <div class="side-bottom"><div class="school-chip"><div class="school-emblem">3</div><div><b>CEG 3 BOHICON</b><small>Communauté scolaire</small></div></div></div>
-</aside>
-<main>
+
+<!-- CONNEXION ET INSCRIPTION -->
+<div id="auth" class="auth">
+<div class="authbox">
+<div class="authbrand">
+<div class="logo">C3</div>
+<h1>CARDILAS</h1>
+<p class="muted">CEG 3 BOHICON</p>
+<p class="muted">Notre collège, notre communauté, notre réseau.</p>
+</div>
+<div class="tabs">
+<button id="tabLogin" class="active" onclick="showAuth('login')">Connexion</button>
+<button id="tabRegister" onclick="showAuth('register')">Inscription</button>
+</div>
+<form id="loginForm" onsubmit="login(event)">
+<label>Nom d'utilisateur</label>
+<input id="loginUser" required placeholder="Ton nom d'utilisateur">
+<button class="btn full">Se connecter</button>
+</form>
+<form id="registerForm" class="hidden" onsubmit="register(event)">
+<label>Nom complet</label>
+<input id="regName" required maxlength="60" placeholder="Prénom et nom">
+<label>Nom d'utilisateur</label>
+<input id="regUser" required minlength="3" maxlength="24" placeholder="Ex. cardinal03">
+<label>Type de compte</label>
+<select id="regRole" onchange="roleFields()">
+<option value="student">Élève</option>
+<option value="teacher">Professeur</option>
+<option value="admin">Administration</option>
+</select>
+<div id="studentFields">
+<label>Classe</label>
+<select id="regClass"></select>
+</div>
+<div id="teacherFields" class="hidden">
+<label>Matière enseignée</label>
+<input id="regSubject" placeholder="Mathématiques, Français...">
+</div>
+<div id="adminFields" class="hidden">
+<label>Poste demandé</label>
+<select id="regPosition">
+<option>Directeur</option><option>Censeur</option>
+<option>Comptable</option><option>Surveillant général</option>
+<option>Secrétaire administratif</option><option>Responsable documentation</option>
+<option>Responsable scolarité</option><option>Autre</option>
+</select>
+<p class="muted">La candidature restera en attente d'approbation.</p>
+</div>
+<button class="btn goldbtn full">Créer mon compte</button>
+</form>
+<p id="authMessage" class="muted"></p>
+<p class="muted" style="font-size:11px">Démonstration locale. Ne saisis pas d'informations personnelles sensibles.</p>
+</div>
+</div>
+
+<!-- APPLICATION -->
+<div id="app" class="hidden">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px"><button class="roundbtn mobile-menu" id="menuBtn">☰</button><div class="crumb">CARDILAS <span style="color:#b5bfd1">/</span> <b id="crumb">Fil d’actualité</b></div></div>
-  <div class="top-actions"><div class="search"><span>⌕</span><input id="searchInput" placeholder="Rechercher dans CARDILAS…"></div><button class="roundbtn" id="notifBtn" aria-label="Notifications">♧<i class="dot"></i></button><div class="user-mini"><div class="avatar">É</div><div><b>Élève CARDILAS</b><small>Compte de démonstration</small></div></div></div>
+<div class="brand"><div class="logo">C3</div>CARDILAS</div>
+<div class="top-actions">
+<button class="iconbtn" onclick="go('notifications')">🔔</button>
+<button class="iconbtn" onclick="go('settings')">🎨</button>
+<button class="iconbtn" onclick="logout()">↪</button>
+</div>
 </header>
-<div class="content">
-<section class="page active" id="page-home">
-  <div class="welcome"><div class="welcome-copy"><div class="eyebrow">BIENVENUE DANS TON ESPACE</div><h1>Apprendre ensemble.<br>Grandir ensemble.</h1><p>Le collège se retrouve ici : partage, entraide, ressources et réussite scolaire.</p><button class="primary" onclick="navigate('classes')">Explorer ma communauté&nbsp; →</button></div>
-  <div class="welcome-art"><svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="116" cy="80" r="67" fill="#fff" fill-opacity=".12"/><rect x="40" y="47" width="120" height="87" rx="10" fill="#fff"/><path d="M50 60h100v64H50z" fill="#DDEAFF"/><path d="M100 60v64" stroke="#9BB8F9" stroke-width="3"/><path d="M61 74h27M61 83h27M112 74h27M112 83h27" stroke="#6F91E8" stroke-width="3" stroke-linecap="round"/><path d="M31 135h140" stroke="#C6E7FF" stroke-width="5" stroke-linecap="round"/><circle cx="177" cy="42" r="20" fill="#FFD58B"/><path d="M166 43c2-13 20-15 24-3" stroke="#8E5A3D" stroke-width="4" stroke-linecap="round"/><path d="M168 66c0-10 7-17 16-17s16 7 16 17v21h-32V66z" fill="#9CE3DD"/><path d="M176 86l-7 24m16-24 8 24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M29 34l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2 5-10z" fill="#FFE29E"/></svg></div></div>
-  <div class="stats">
-    <div class="stat"><div class="stat-icon">👥</div><div><strong>1 248</strong><small>Membres de la communauté</small></div></div>
-    <div class="stat"><div class="stat-icon">📚</div><div><strong>86</strong><small>Ressources partagées</small></div></div>
-    <div class="stat"><div class="stat-icon">🗓️</div><div><strong>04</strong><small>Événements à venir</small></div></div>
-    <div class="stat"><div class="stat-icon">✨</div><div><strong>16</strong><small>Espaces de classe</small></div></div>
-  </div>
-  <div class="layout">
-    <div>
-      <div class="section-head"><div><h2>Le fil de la communauté</h2><p>Les nouvelles et les idées du collège.</p></div><button class="linkbtn" onclick="showToast('Tu consultes les publications récentes.')">Voir les nouveautés</button></div>
-      <div class="card composer"><div class="compose-top"><div class="avatar">É</div><textarea id="postText" placeholder="Qu’aimerais-tu partager avec la communauté ?"></textarea></div><div class="compose-bottom"><div class="toolset"><button class="tool" onclick="showToast('Ajout de photo : disponible après connexion au stockage sécurisé.')">▧ Photo</button><button class="tool" onclick="showToast('Les ressources pédagogiques seront reliées à la bibliothèque.')">▤ Ressource</button><button class="tool" onclick="showToast('Pense à respecter les autres dans tes publications.')">♡ Encouragement</button></div><button class="primary" onclick="publishPost()">Publier</button></div></div>
-      <div id="posts">
-        <article class="card post" data-search="club sciences exposition expériences journée scientifique"><div class="post-head"><div class="post-avatar">🧪</div><div><b>Club des sciences <span class="tag">CLUB</span></b><small>Communauté scolaire · Il y a 2 h</small></div><button class="post-menu">···</button></div><p class="post-text">La curiosité est le début de toutes les découvertes ! 🔬 Le club prépare une petite exposition scientifique. Venez partager vos idées et vos expériences préférées. Tout le monde peut participer.</p><div class="post-visual"><svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="35" r="70" fill="#fff" opacity=".5"/><circle cx="500" cy="145" r="110" fill="#b9c9ff" opacity=".45"/><path d="M240 35h55v13l-10 12v62a24 24 0 0 1-24 24h-12a24 24 0 0 1-24-24V60l-10-12V35h25" fill="#fff" stroke="#6486d9" stroke-width="4"/><path d="M226 91h70v31a24 24 0 0 1-24 24h-22a24 24 0 0 1-24-24V91z" fill="#70cfc3"/><circle cx="246" cy="111" r="5" fill="#fff"/><circle cx="268" cy="124" r="4" fill="#fff"/><path d="M330 55l42 73h-84z" fill="#ffcf80" stroke="#d59c48" stroke-width="3"/><path d="M330 78v25" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="115" r="3" fill="#fff"/></svg><span class="visual-label">EXPLORER · EXPÉRIMENTER · PARTAGER</span></div><div class="post-meta"><span class="likes-count">♥ 24 encouragements</span><span>8 commentaires</span></div><div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">♡ Encourager</button><button onclick="toggleComment(this)">▢ Commenter</button><button onclick="showToast('Lien de publication copié dans cette démonstration.')">↗ Partager</button></div><div class="commentbox"><input placeholder="Écrire un commentaire respectueux…"><button onclick="sendComment(this)">Envoyer</button></div></article>
-        <article class="card post" data-search="bibliothèque mathématiques fiche révision seconde exercices"><div class="post-head"><div class="post-avatar gold">📘</div><div><b>Bibliothèque pédagogique <span class="tag">RESSOURCE</span></b><small>Espace éducatif · Hier</small></div><button class="post-menu">···</button></div><p class="post-text">Une nouvelle fiche de révision est disponible dans la bibliothèque : <b>Les bases de la démonstration en mathématiques.</b> Un bon support pour s'entraîner pas à pas. 📖</p><div class="post-meta"><span>♥ 41 encouragements</span><span>12 commentaires</span></div><div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">♡ Encourager</button><button onclick="toggleComment(this)">▢ Commenter</button><button onclick="navigate('resources')">↗ Ouvrir la bibliothèque</button></div><div class="commentbox"><input placeholder="Écrire un commentaire respectueux…"><button onclick="sendComment(this)">Envoyer</button></div></article>
-      </div>
-    </div>
-    <aside class="rightcol">
-      <div class="card"><div class="section-head"><div><h2>À ne pas manquer</h2><p>La vie du collège</p></div><span>📅</span></div><div class="event"><div class="datebox"><b>22</b><small>DÉC.</small></div><div><b>Vacances de fin d’année</b><small>Calendrier scolaire</small></div></div><div class="event"><div class="datebox"><b>05</b><small>JAN.</small></div><div><b>Reprise des cours</b><small>Selon le calendrier officiel</small></div></div><div class="event"><div class="datebox"><b>12</b><small>JAN.</small></div><div><b>Semaine de lecture</b><small>Bibliothèque · À confirmer</small></div></div></div>
-      <div class="card"><div class="section-head"><div><h2>Mes espaces</h2><p>Retrouve ta classe</p></div><button class="linkbtn" onclick="navigate('classes')">Tout voir</button></div><div class="group"><div class="group-icon">📐</div><div><b>Mathématiques</b><small>2nde C · 28 membres</small></div><button onclick="showToast('Espace de démonstration ouvert.')">Ouvrir</button></div><div class="group"><div class="group-icon">🌍</div><div><b>Culture & langues</b><small>Communauté · 42 membres</small></div><button onclick="showToast('Espace de démonstration ouvert.')">Ouvrir</button></div></div>
-      <div class="card"><div class="section-head"><div><h2>À réviser</h2><p>Ressources populaires</p></div></div><div class="resource"><div class="fileicon">PDF</div><div><b>Fiche · Fonctions</b><small>Mathématiques · 2nde</small></div></div><div class="resource"><div class="fileicon" style="background:#e9f8ef;color:#249b68">DOC</div><div><b>Méthode de rédaction</b><small>Français · Tous niveaux</small></div></div></div>
-    </aside>
-  </div>
-</section>
-<section class="page" id="page-classes"><div class="page-title"><h1>Mes classes & communautés</h1><p>Des espaces pour apprendre, s'entraider et faire avancer les projets.</p></div><div class="gridcards" id="classCards"></div></section>
-<section class="page" id="page-messages"><div class="page-title"><h1>Messagerie</h1><p>Un espace de démonstration pour les échanges scolaires encadrés.</p></div><div class="card feature-card"><div class="feature-emoji">💬</div><h3>La messagerie CARDILAS</h3><p>Les conversations privées nécessitent une connexion, des règles de sécurité et des autorisations adaptées aux élèves. Cette maquette ne transmet aucun message.</p><button class="primary" onclick="showToast('La messagerie réelle sera activée après configuration sécurisée.')">Compris</button></div></section>
-<section class="page" id="page-resources"><div class="page-title"><h1>Bibliothèque pédagogique</h1><p>Retrouve les cours, exercices et documents partagés par la communauté éducative.</p></div><div class="gridcards"><div class="card feature-card"><div class="feature-emoji">📐</div><h3>Mathématiques</h3><p>Fiches de cours, exercices et méthodes de résolution.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div><div class="card feature-card"><div class="feature-emoji">🧬</div><h3>Sciences</h3><p>SVT, physique-chimie et activités expérimentales.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div><div class="card feature-card"><div class="feature-emoji">📖</div><h3>Langues & lettres</h3><p>Français, anglais, expression et lecture.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div><div class="card feature-card"><div class="feature-emoji">💻</div><h3>Informatique</h3><p>Culture numérique, programmation et sécurité en ligne.</p><button class="primary" onclick="showToast('Les documents seront disponibles après ajout des fichiers.')">Explorer</button></div></div></section>
-<section class="page" id="page-grades"><div class="page-title"><h1>Mes résultats scolaires</h1><p>Un aperçu pédagogique de la présentation des notes.</p></div><div class="notice">⚠️ Ces notes sont fictives et servent uniquement à montrer l'interface. Aucun résultat officiel n'est consulté ici.</div><div class="card feature-card"><div class="section-head"><div><h2>Semestre 1 · Démonstration</h2><p>Exemple de relevé sur 20</p></div><span class="grade-pill">Moyenne : 14,25 / 20</span></div><div class="tablewrap"><table class="grades"><thead><tr><th>Matière</th><th>Note</th><th>Coefficient</th><th>Statut</th></tr></thead><tbody><tr><td>Mathématiques</td><td>15,00</td><td>5</td><td><span class="grade-pill">Exemple</span></td></tr><tr><td>Physique-Chimie</td><td>13,50</td><td>4</td><td><span class="grade-pill">Exemple</span></td></tr><tr><td>SVT</td><td>14,00</td><td>3</td><td><span class="grade-pill">Exemple</span></td></tr><tr><td>Français</td><td>14,50</td><td>3</td><td><span class="grade-pill">Exemple</span></td></tr></tbody></table></div></div></section>
-<section class="page" id="page-calendar"><div class="page-title"><h1>Agenda scolaire</h1><p>Les rendez-vous et temps forts de la communauté.</p></div><div class="card feature-card"><div class="event"><div class="datebox"><b>22</b><small>DÉC.</small></div><div><b>Vacances de fin d’année</b><small>Calendrier scolaire · Date illustrative</small></div></div><div class="event"><div class="datebox"><b>05</b><small>JAN.</small></div><div><b>Reprise des cours</b><small>À confirmer par l'établissement</small></div></div><div class="event"><div class="datebox"><b>12</b><small>JAN.</small></div><div><b>Semaine de lecture</b><small>Bibliothèque · Événement de démonstration</small></div></div></div></section>
-<section class="page" id="page-profile"><div class="page-title"><h1>Mon profil</h1><p>Ton identité au sein de la communauté CARDILAS.</p></div><div class="profile-banner"><div class="profile-big">É</div><div><h2>Élève CARDILAS</h2><p>Compte de démonstration · CEG 3 BOHICON</p></div></div><div class="card feature-card" style="margin-top:16px"><h3>Un espace sûr pour tous</h3><p>Protège tes informations personnelles. Ne partage jamais ton mot de passe, ton adresse ou des informations privées dans une publication.</p><button class="primary" onclick="showToast('Les paramètres de compte seront reliés à l’authentification sécurisée.')">Paramètres du compte</button></div></section>
+<div class="layout">
+<aside class="sidebar">
+<div class="posthead">
+<div class="avatar" id="sideAvatar">C</div>
+<div><b id="sideName">Utilisateur</b><br><small class="muted" id="sideRole">Élève</small></div>
 </div>
-</main>
+<hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+<div id="sideNav"></div>
+</aside>
+<main id="content"></main>
 </div>
-<div class="toast" id="toast"></div>
+<nav class="bottomnav" id="mobileNav"></nav>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+<div class="modalbox">
+<div class="row" style="justify-content:space-between">
+<h3 id="modalTitle">CARDILAS</h3>
+<button class="iconbtn" onclick="closeModal()">✕</button>
+</div>
+<div id="modalContent"></div>
+</div>
+</div>
+
 <script>
-const pageNames={home:"Fil d’actualité",classes:"Mes classes",messages:"Messagerie",resources:"Bibliothèque",grades:"Mes résultats",calendar:"Agenda scolaire",profile:"Mon profil"};
-function navigate(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));const page=document.getElementById("page-"+name);if(page)page.classList.add("active");document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("crumb").textContent=pageNames[name]||"CARDILAS";document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-let toastTimer;function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");showToast(document.body.classList.contains("dark")?"Mode sombre activé.":"Mode clair activé.")});
-document.getElementById("notifBtn").addEventListener("click",()=>showToast("Tu es à jour : aucune nouvelle notification dans cette démonstration."));
-document.getElementById("helpBtn").addEventListener("click",()=>showToast("Respect, confidentialité et signalement : les règles de sécurité seront intégrées avant l'ouverture."));
-function toggleLike(btn){btn.classList.toggle("liked");btn.textContent=btn.classList.contains("liked")?"♥ Encouragé":"♡ Encourager";const count=btn.closest(".post").querySelector(".likes-count");if(count){let n=parseInt((count.textContent.match(/\d+/)||["0"])[0]);count.textContent="♥ "+(n+(btn.classList.contains("liked")?1:-1))+" encouragements";}}
-function toggleComment(btn){const box=btn.closest(".post").querySelector(".commentbox");box.classList.toggle("open");if(box.classList.contains("open"))box.querySelector("input").focus()}
-function sendComment(btn){const input=btn.previousElementSibling;if(!input.value.trim())return showToast("Écris un commentaire avant de l’envoyer.");const post=btn.closest(".post");let comments=post.querySelector(".local-comments");if(!comments){comments=document.createElement("div");comments.className="local-comments";comments.style.cssText="font-size:11px;color:#65718c;padding:9px 2px 0";post.querySelector(".commentbox").after(comments)}const item=document.createElement("p");item.style.margin="5px 0";item.textContent="Élève CARDILAS : "+input.value.trim();comments.appendChild(item);input.value="";showToast("Commentaire ajouté localement à la démonstration.")}
-function publishPost(){const input=document.getElementById("postText");const text=input.value.trim();if(!text)return showToast("Écris quelque chose avant de publier.");const article=document.createElement("article");article.className="card post";article.dataset.search=text.toLowerCase();const head=document.createElement("div");head.className="post-head";head.innerHTML='<div class="post-avatar">É</div><div><b>Élève CARDILAS <span class="tag">NOUVEAU</span></b><small>À l’instant · Publication locale</small></div>';const p=document.createElement("p");p.className="post-text";p.textContent=text;const meta=document.createElement("div");meta.className="post-meta";meta.innerHTML="<span class='likes-count'>♥ 0 encouragement</span><span>0 commentaire</span>";const actions=document.createElement("div");actions.className="post-actions";actions.innerHTML='<button class="like-btn" onclick="toggleLike(this)">♡ Encourager</button><button onclick="toggleComment(this)">▢ Commenter</button><button onclick="showToast(&quot;Partage disponible dans la version connectée.&quot;)">↗ Partager</button>';const box=document.createElement("div");box.className="commentbox";box.innerHTML='<input placeholder="Écrire un commentaire respectueux…"><button onclick="sendComment(this)">Envoyer</button>';article.append(head,p,meta,actions,box);document.getElementById("posts").prepend(article);input.value="";showToast("Publication ajoutée à ce navigateur. Elle n’est pas encore visible par les autres élèves.");}
-document.getElementById("searchInput").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#posts .post").forEach(p=>p.style.display=(p.innerText.toLowerCase().includes(q)?"":"none"))});
-const classData=[["6e","🌱","Découvrir et progresser"],["5e","🧭","Apprendre avec méthode"],["4e","🚀","Construire ses connaissances"],["3e","🎓","Préparer le BEPC"],["2nde A","📚","Espace de classe"],["2nde B","📚","Espace de classe"],["2nde C","📐","Sciences et raisonnement"],["2nde D","📚","Espace de classe"],["1ère A","📖","Espace de classe"],["1ère B","📖","Espace de classe"],["1ère C","🧪","Espace de classe"],["1ère D","📖","Espace de classe"],["Terminale A","🎯","Préparer le BAC"],["Terminale B","🎯","Préparer le BAC"],["Terminale C","🔬","Préparer le BAC C"],["Terminale D","🧬","Préparer le BAC D"]];
-document.getElementById("classCards").innerHTML=classData.map(c=>`<div class="card feature-card"><div class="feature-emoji">${c[1]}</div><h3>${c[0]}</h3><p>${c[2]} · Espace de classe</p><button class="primary" onclick="showToast('Espace ${c[0]} : bientôt connecté aux comptes autorisés.')">Découvrir l’espace</button></div>`).join("");
+/* DONNÉES LOCALES */
+const CLASSES=['6e','5e','4e','3e','2nde A','2nde B','2nde C','2nde D','1ère A','1ère B','1ère C','1ère D','Terminale A','Terminale B','Terminale C','Terminale D'];
+const SUBJECTS=['Mathématiques','Français','Anglais','Histoire-Géographie','Sciences physiques','SVT','Informatique','EPS'];
+const COLORS=[
+'linear-gradient(135deg,#1746a2,#538cf0)',
+'linear-gradient(135deg,#742fc0,#d66be9)',
+'linear-gradient(135deg,#087d62,#58c99c)',
+'linear-gradient(135deg,#d66a17,#ffbd65)',
+'linear-gradient(135deg,#c33b82,#fa8dbb)',
+'linear-gradient(135deg,#14213d,#455b7d)',
+'linear-gradient(135deg,#e33b4e,#ff916a)'
+];
+const NAV=[
+['home','🏠','Accueil'],['posts','🌟','Publications'],
+['stories','⭕','Stories'],['classes','🏫','Classes'],
+['timetable','📅','Emplois du temps'],['assignments','📝','Devoirs'],
+['exams','📋','Examens'],['grades','🎓','Résultats'],
+['library','📚','Bibliothèque'],['groups','👥','Groupes'],
+['messages','💬','Messagerie'],['polls','📊','Sondages'],
+['ai','🤖','CARDILAS IA'],['announcements','📢','Annonces'],
+['profile','👤','Profil'],['settings','⚙️','Paramètres']
+];
+let users=load('cd_users',[]);
+let posts=load('cd_posts',[]);
+let comments=load('cd_comments',{});
+let messages=load('cd_messages',[]);
+let stories=load('cd_stories',[]);
+let polls=load('cd_polls',[]);
+let assignments=load('cd_assignments',[]);
+let exams=load('cd_exams',[]);
+let timetables=load('cd_timetables',[]);
+let resources=load('cd_resources',[]);
+let announcements=load('cd_announcements',[]);
+let notifications=load('cd_notifications',[]);
+let grades=load('cd_grades',[]);
+let current=localStorage.getItem('cd_current')||'';
+let page='home',postColor=COLORS[0];
+
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function save(){
+const data={cd_users:users,cd_posts:posts,cd_comments:comments,cd_messages:messages,
+cd_stories:stories,cd_polls:polls,cd_assignments:assignments,cd_exams:exams,
+cd_timetables:timetables,cd_resources:resources,cd_announcements:announcements,
+cd_notifications:notifications,cd_grades:grades};
+Object.keys(data).forEach(k=>localStorage.setItem(k,JSON.stringify(data[k])));
+}
+function me(){return users.find(u=>u.username===current)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now()+Math.floor(Math.random()*999)}
+function dateNow(){return new Date().toLocaleString('fr-FR')}
+function roleName(r){return {student:'Élève',teacher:'Professeur',admin:'Administration',owner:'Propriétaire'}[r]||r}
+
+/* AUTHENTIFICATION DE DÉMONSTRATION */
+function showAuth(mode){
+document.getElementById('loginForm').classList.toggle('hidden',mode!=='login');
+document.getElementById('registerForm').classList.toggle('hidden',mode!=='register');
+document.getElementById('tabLogin').classList.toggle('active',mode==='login');
+document.getElementById('tabRegister').classList.toggle('active',mode==='register');
+document.getElementById('authMessage').textContent='';
+}
+function roleFields(){
+let r=document.getElementById('regRole').value;
+['student','teacher','admin'].forEach(x=>document.getElementById(x+'Fields').classList.toggle('hidden',x!==r));
+}
+function register(e){
+e.preventDefault();
+let username=document.getElementById('regUser').value.trim().toLowerCase();
+if(users.some(u=>u.username===username))return alert('Ce nom existe déjà.');
+let role=document.getElementById('regRole').value;
+let user={
+name:document.getElementById('regName').value.trim(),
+username,role,
+className:role==='student'?document.getElementById('regClass').value:'',
+subject:role==='teacher'?document.getElementById('regSubject').value.trim():'',
+position:role==='admin'?document.getElementById('regPosition').value:'',
+status:role==='admin'?'pending':'demo',
+created:dateNow()
+};
+users.push(user);current=username;localStorage.setItem('cd_current',current);save();enter();
+alert(role==='admin'?'Ta candidature est enregistrée en attente.':'Bienvenue dans CARDILAS !');
+}
+function login(e){
+e.preventDefault();
+let username=document.getElementById('loginUser').value.trim().toLowerCase();
+if(!users.some(u=>u.username===username)){
+document.getElementById('authMessage').textContent='Compte introuvable sur cet appareil. Inscris-toi d’abord.';
+return;
+}
+current=username;localStorage.setItem('cd_current',current);enter();
+}
+function logout(){
+current='';localStorage.removeItem('cd_current');
+document.getElementById('app').classList.add('hidden');
+document.getElementById('auth').classList.remove('hidden');
+showAuth('login');
+}
+function enter(){
+if(!me())return;
+document.getElementById('auth').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('sideName').textContent=me().name;
+document.getElementById('sideAvatar').textContent=me().name[0].toUpperCase();
+document.getElementById('sideRole').textContent=roleName(me().role);
+buildNav();render();
+}
+function buildNav(){
+let html=NAV.map(n=>`<button class="navbtn ${page===n[0]?'active':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+document.getElementById('sideNav').innerHTML=html+
+`<button class="navbtn" onclick="go('owner')"><span>👑</span>Espace propriétaire</button>`;
+document.getElementById('mobileNav').innerHTML=NAV.slice(0,5).map(n=>`<button onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+}
+function go(p){page=p;buildNav();render();window.scrollTo(0,0)}
+function heading(t,s=''){return `<h2 class="section-title">${t}</h2>${s?`<p class="muted">${s}</p>`:''}`}
+function card(t,body){return `<div class="card"><h3>${t}</h3>${body}</div>`}
+function openModal(t,h){
+document.getElementById('modalTitle').textContent=t;
+document.getElementById('modalContent').innerHTML=h;
+document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function notice(user,text){
+notifications.unshift({user,text,date:dateNow(),read:false});save();
+}
+
+/* AFFICHAGE DES PAGES */
+function render(){
+let u=me();if(!u)return;
+let c=document.getElementById('content');
+switch(page){
+case 'home':c.innerHTML=homePage();break;
+case 'posts':c.innerHTML=postsPage();break;
+case 'stories':c.innerHTML=storiesPage();break;
+case 'classes':c.innerHTML=classesPage();break;
+case 'timetable':c.innerHTML=timetablePage();break;
+case 'assignments':c.innerHTML=assignmentsPage();break;
+case 'exams':c.innerHTML=examsPage();break;
+case 'grades':c.innerHTML=gradesPage();break;
+case 'library':c.innerHTML=libraryPage();break;
+case 'groups':c.innerHTML=groupsPage();break;
+case 'messages':c.innerHTML=messagesPage();break;
+case 'polls':c.innerHTML=pollsPage();break;
+case 'ai':c.innerHTML=aiPage();break;
+case 'announcements':c.innerHTML=announcementsPage();break;
+case 'profile':c.innerHTML=profilePage();break;
+case 'settings':c.innerHTML=settingsPage();break;
+case 'notifications':c.innerHTML=notificationsPage();break;
+case 'owner':c.innerHTML=ownerPage();break;
+default:c.innerHTML=homePage();
+}
+}
+
+/* ACCUEIL */
+function homePage(){
+return `<section class="hero">
+<span class="pill">⭐ CEG 3 BOHICON</span>
+<h1>Bienvenue, ${esc(me().name.split(' ')[0])} !</h1>
+<p>Apprendre, réussir et bâtir notre avenir. Découvre ton espace scolaire et retrouve ta communauté.</p>
+<strong class="gold">✦ Notre collège, notre communauté, notre réseau.</strong>
+</section>
+${heading('Ton tableau de bord','Toutes les activités de ton espace CARDILAS.')}
+<div class="grid">
+<div class="stat">👥<strong>${users.length}</strong><small>Comptes sur cet appareil</small></div>
+<div class="stat">🌟<strong>${posts.length}</strong><small>Publications</small></div>
+<div class="stat">📚<strong>${resources.length}</strong><small>Ressources ajoutées</small></div>
+<div class="stat">📝<strong>${assignments.length}</strong><small>Devoirs</small></div>
+<div class="stat">📋<strong>${exams.length}</strong><small>Examens</small></div>
+<div class="stat">🔔<strong>${notifications.filter(n=>n.user===current&&!n.read).length}</strong><small>Notifications non lues</small></div>
+</div>
+${heading('Accès rapides')}
+<div class="grid">${[
+['posts','🌈','Publier'],['timetable','📅','Emploi du temps'],
+['assignments','📝','Devoirs'],['library','📚','Bibliothèque'],
+['messages','💬','Messagerie'],['ai','🤖','CARDILAS IA']
+].map(x=>`<button class="card" style="text-align:left;color:var(--txt)" onclick="go('${x[0]}')"><div style="font-size:30px">${x[1]}</div><b>${x[2]}</b><p class="muted">Ouvrir →</p></button>`).join('')}</div>
+${heading('Fil d’actualité')}
+${postList(3)}
+${heading('Annonces récentes')}
+${announcementList(3)}`;
+}
+
+/* PUBLICATIONS */
+function postsPage(){
+return heading('🌟 Réseau CARDILAS','Partage tes idées, tes réussites et tes actualités.')+
+`<div class="card"><h3>Créer une publication</h3>
+<textarea id="postText" maxlength="700" placeholder="Quoi de neuf dans ta communauté ?"></textarea>
+<label>Choisir le fond</label><div class="colors">${COLORS.map((x,i)=>`<button class="colorpick" style="background:${x}" onclick="chooseColor(${i})"></button>`).join('')}</div>
+<button class="btn" onclick="publish()">＋ Publier</button>
+</div>${postList()}`;
+}
+function chooseColor(i){postColor=COLORS[i]}
+function publish(){
+let text=document.getElementById('postText').value.trim();
+if(!text)return alert('Écris quelque chose avant de publier.');
+posts.unshift({id:id(),user:current,name:me().name,text,color:postColor,likes:[],date:dateNow()});
+save();render();
+}
+function postList(limit=100){
+return posts.slice(0,limit).map(p=>`
+<article class="card">
+<div class="posthead"><div class="avatar">${esc(p.name[0])}</div><div><b>${esc(p.name)}</b><br><small class="muted">@${esc(p.user)} · ${esc(p.date)}</small></div></div>
+<div class="postbg" style="background:${p.color}">${esc(p.text)}</div>
+<small class="muted">${p.likes.length} réaction(s) · ${(comments[p.id]||[]).length} commentaire(s)</small>
+<div class="actions">
+<button onclick="likePost(${p.id})">❤️ Réagir</button>
+<button onclick="commentPost(${p.id})">💬 Commenter</button>
+<button onclick="sharePost(${p.id})">↗ Partager</button>
+</div>
+${(comments[p.id]||[]).map(x=>`<div class="listitem"><b>${esc(x.name)}</b> : ${esc(x.text)}</div>`).join('')}
+</article>`).join('')||'<div class="card empty">🌟 Aucune publication pour le moment.</div>';
+}
+function likePost(pid){
+let p=posts.find(x=>x.id===pid);if(!p)return;
+let i=p.likes.indexOf(current);
+if(i>=0)p.likes.splice(i,1);else p.likes.push(current);
+save();render();
+}
+function commentPost(pid){
+openModal('Commenter',`<textarea id="commentText" maxlength="300" placeholder="Ton commentaire..."></textarea><button class="btn full" onclick="saveComment(${pid})">Envoyer</button>`);
+}
+function saveComment(pid){
+let t=document.getElementById('commentText').value.trim();if(!t)return;
+comments[pid]=comments[pid]||[];
+comments[pid].push({name:me().name,text:t});
+save();closeModal();render();
+}
+function sharePost(pid){
+let p=posts.find(x=>x.id===pid);if(!p)return;
+openModal('Partager',`<p>${esc(p.text)}</p><button class="btn full" onclick="closeModal()">Fermer</button>`);
+}
+
+/* STORIES */
+function storiesPage(){
+return heading('⭕ Stories','Petites actualités temporaires de ta communauté.')+
+`<div class="card"><h3>Ajouter une story</h3><input id="storyText" maxlength="180" placeholder="Ton actualité en quelques mots"><button class="btn" onclick="addStory()">Publier ma story</button></div>
+<div class="grid">${stories.filter(s=>Date.now()-s.time<86400000).map(s=>`<div class="card"><div class="posthead"><div class="avatar">${esc(s.name[0])}</div><b>${esc(s.name)}</b></div><p>${esc(s.text)}</p><small class="muted">Story récente</small></div>`).join('')||'<div class="card empty">Aucune story pour le moment.</div>'}</div>`;
+}
+function addStory(){
+let t=document.getElementById('storyText').value.trim();if(!t)return;
+stories.unshift({user:current,name:me().name,text:t,time:Date.now()});
+save();render();
+}
+
+/* CLASSES */
+function classesPage(){
+return heading('🏫 Les classes','Explore les espaces de classe.')+
+`<div class="grid">${CLASSES.map((x,i)=>`<div class="card"><div style="font-size:30px">${['📘','📗','📙','📕'][i%4]}</div><h3>${x}</h3><p class="muted">Espace de classe</p><button class="btn light" onclick="classDetails('${x}')">Découvrir</button></div>`).join('')}</div>`;
+}
+function classDetails(cl){
+openModal('Classe '+cl,`<p>Bienvenue dans l’espace ${esc(cl)}.</p><p class="muted">Les groupes et contenus partagés seront activés avec le serveur.</p>`);
+}
+
+/* EMPLOIS DU TEMPS */
+function timetablePage(){
+return heading('📅 Emplois du temps','Consulte les horaires ou ajoute un exemple local.')+
+`<div class="card"><label>Classe</label><select id="timeClass">${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Jour</label><select id="timeDay">${['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'].map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Heure</label><input id="timeHour" placeholder="08h00 - 09h00">
+<label>Matière</label><select id="timeSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Enseignant</label><input id="timeTeacher" placeholder="Nom du professeur">
+<button class="btn" onclick="addTimetable()">Ajouter une séance</button></div>
+${timetableList()}`;
+}
+function addTimetable(){
+let o={cl:document.getElementById('timeClass').value,day:document.getElementById('timeDay').value,hour:document.getElementById('timeHour').value,subject:document.getElementById('timeSubject').value,teacher:document.getElementById('timeTeacher').value};
+if(!o.hour)return alert('Ajoute un horaire.');
+timetables.push(o);save();render();
+}
+function timetableList(){
+return `<div class="card"><h3>Séances enregistrées</h3>${timetables.map(t=>`<div class="listitem"><b>${esc(t.day)} · ${esc(t.hour)}</b><br>${esc(t.cl)} — ${esc(t.subject)}<br><small class="muted">${esc(t.teacher)}</small></div>`).join('')||'<p class="empty">Aucune séance ajoutée.</p>'}</div>`;
+}
+
+/* DEVOIRS */
+function assignmentsPage(){
+return heading('📝 Devoirs','Consulte les travaux ou ajoute un devoir de démonstration.')+
+`<div class="card"><h3>Nouveau devoir</h3>
+<label>Titre</label><input id="assTitle" placeholder="Ex. Exercices sur les fonctions">
+<label>Matière</label><select id="assSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Classe</label><select id="assClass">${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Date limite</label><input id="assDate" type="date">
+<textarea id="assDesc" placeholder="Consignes du devoir"></textarea>
+<button class="btn" onclick="addAssignment()">Publier le devoir</button></div>
+${assignmentList()}`;
+}
+function addAssignment(){
+let title=document.getElementById('assTitle').value.trim();
+if(!title)return alert('Ajoute un titre.');
+assignments.unshift({title,subject:document.getElementById('assSubject').value,cl:document.getElementById('assClass').value,date:document.getElementById('assDate').value,desc:document.getElementById('assDesc').value,author:me().name});
+save();render();
+}
+function assignmentList(){
+return assignments.map(a=>`<div class="card"><span class="badge">${esc(a.cl)}</span><h3>${esc(a.title)}</h3><p>${esc(a.subject)} · Date limite : ${esc(a.date||'Non précisée')}</p><p>${esc(a.desc)}</p><small class="muted">Ajouté par ${esc(a.author)}</small></div>`).join('')||'<div class="card empty">Aucun devoir disponible.</div>';
+}
+
+/* EXAMENS */
+function examsPage(){
+return heading('📋 Examens et évaluations','Organisation des évaluations en démonstration.')+
+`<div class="card"><h3>Ajouter une évaluation</h3>
+<label>Intitulé</label><input id="examTitle" placeholder="Ex. Devoir surveillé 1">
+<label>Classe</label><select id="examClass">${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Matière</label><select id="examSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Date</label><input id="examDate" type="date">
+<button class="btn" onclick="addExam()">Enregistrer</button></div>
+${exams.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.cl)} · ${esc(x.subject)} · ${esc(x.date)}</p></div>`).join('')||'<div class="card empty">Aucune évaluation ajoutée.</div>'}`;
+}
+function addExam(){
+let title=document.getElementById('examTitle').value.trim();if(!title)return;
+exams.unshift({title,cl:document.getElementById('examClass').value,subject:document.getElementById('examSubject').value,date:document.getElementById('examDate').value});
+save();render();
+}
+
+/* NOTES */
+function gradesPage(){
+return heading('🎓 Notes et bulletins','Les notes de cette démonstration ne sont pas des résultats officiels.')+
+`<div class="card"><h3>Ajouter une note d'exemple</h3>
+<label>Élève (nom d'utilisateur local)</label><select id="gradeStudent">${users.filter(x=>x.role==='student').map(x=>`<option value="${esc(x.username)}">${esc(x.name)}</option>`).join('')}</select>
+<label>Matière</label><select id="gradeSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Note sur 20</label><input id="gradeValue" type="number" min="0" max="20" step=".25">
+<label>Type</label><select id="gradeType"><option>Interrogation</option><option>Devoir surveillé</option><option>Composition</option></select>
+<button class="btn" onclick="addGrade()">Enregistrer une note de démonstration</button></div>
+<div class="card"><h3>Mes notes enregistrées</h3>
+${grades.filter(g=>g.student===current).map(g=>`<div class="listitem">${esc(g.subject)} · ${esc(g.type)} : <b>${esc(g.value)}/20</b></div>`).join('')||'<p class="empty">Aucune note personnelle disponible.</p>'}
+</div>`;
+}
+function addGrade(){
+let v=Number(document.getElementById('gradeValue').value);
+if(!Number.isFinite(v)||v<0||v>20)return alert('La note doit être comprise entre 0 et 20.');
+let student=document.getElementById('gradeStudent').value;
+if(!student)return alert('Aucun élève enregistré.');
+grades.push({student,subject:document.getElementById('gradeSubject').value,value:v,type:document.getElementById('gradeType').value});
+notice(student,'Une note de démonstration a été ajoutée.');
+save();render();
+}
+
+/* BIBLIOTHÈQUE */
+function libraryPage(){
+return heading('📚 Bibliothèque numérique','Partage des ressources pédagogiques.')+
+`<div class="card"><h3>Ajouter une ressource</h3>
+<label>Titre</label><input id="resTitle" placeholder="Titre du document">
+<label>Matière</label><select id="resSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+<label>Type</label><select id="resType"><option>Cours</option><option>Exercice</option><option>Fiche de révision</option><option>Document</option></select>
+<textarea id="resDesc" placeholder="Description ou contenu pédagogique"></textarea>
+<button class="btn" onclick="addResource()">Ajouter à la bibliothèque</button></div>
+${resources.map(r=>`<div class="card"><span class="badge">${esc(r.type)}</span><h3>📘 ${esc(r.title)}</h3><p>${esc(r.subject)}</p><p>${esc(r.desc)}</p><small class="muted">Ajouté par ${esc(r.author)}</small></div>`).join('')||'<div class="card empty">La bibliothèque est encore vide.</div>'}`;
+}
+function addResource(){
+let title=document.getElementById('resTitle').value.trim();if(!title)return alert('Ajoute un titre.');
+resources.unshift({title,subject:document.getElementById('resSubject').value,type:document.getElementById('resType').value,desc:document.getElementById('resDesc').value,author:me().name});
+save();render();
+}
+
+/* GROUPES */
+function groupsPage(){
+let groups=['Club de mathématiques','Club de sciences','Lecture et culture','Informatique','Anglais','Vie scolaire','Arts et créativité','Environnement'];
+return heading('👥 Groupes','Des espaces de rencontre et de partage.')+
+`<div class="grid">${groups.map((g,i)=>`<div class="card"><div style="font-size:30px">${['🧮','🔬','📖','💻','🌍','🏫','🎨','🌱'][i]}</div><h3>${g}</h3><p class="muted">Communauté CARDILAS</p><button class="btn light" onclick="openModal('${g}','<p>Groupe de démonstration. Les discussions collectives seront activées avec le serveur.</p>')">Découvrir</button></div>`).join('')}</div>`;
+}
+
+/* MESSAGERIE */
+function messagesPage(){
+return heading('💬 Messagerie','Les messages restent enregistrés sur cet appareil.')+
+`<div class="card"><h3>Nouveau message</h3>
+<label>Destinataire</label><select id="msgTo">${users.filter(x=>x.username!==current).map(x=>`<option value="${esc(x.username)}">${esc(x.name)}</option>`).join('')}</select>
+<textarea id="msgText" maxlength="600" placeholder="Écris ton message..."></textarea>
+<button class="btn" onclick="sendMessage()">Envoyer ➤</button></div>
+<div class="card"><h3>Conversations locales</h3>
+${messages.filter(m=>m.from===current||m.to===current).slice().reverse().map(m=>`<div class="listitem"><b>${m.from===current?'Moi':'De '+esc(m.from)}</b><p>${esc(m.text)}</p><small class="muted">${esc(m.date)}</small></div>`).join('')||'<p class="empty">Aucun message.</p>'}</div>`;
+}
+function sendMessage(){
+let to=document.getElementById('msgTo').value;
+let text=document.getElementById('msgText').value.trim();
+if(!to)return alert('Aucun autre compte local.');
+if(!text)return;
+messages.push({from:current,to,text,date:dateNow()});
+notice(to,'Nouveau message de '+current);save();render();
+}
+
+/* SONDAGES */
+function pollsPage(){
+return heading('📊 Sondages','Participe aux consultations de la communauté.')+
+`<div class="card"><h3>Créer un sondage</h3>
+<input id="pollQuestion" placeholder="Ta question">
+<input id="pollA" placeholder="Choix A">
+<input id="pollB" placeholder="Choix B">
+<input id="pollC" placeholder="Choix C (facultatif)">
+<button class="btn" onclick="addPoll()">Créer le sondage</button></div>
+${polls.map(p=>`<div class="card"><h3>${esc(p.question)}</h3>${p.options.map((o,i)=>`<button class="btn light full" style="margin:4px 0;text-align:left" onclick="vote(${p.id},${i})">${esc(o)} · ${p.votes[i].length} vote(s)</button>`).join('')}</div>`).join('')||'<div class="card empty">Aucun sondage pour le moment.</div>'}`;
+}
+function addPoll(){
+let q=document.getElementById('pollQuestion').value.trim();
+let opts=['pollA','pollB','pollC'].map(x=>document.getElementById(x).value.trim()).filter(Boolean);
+if(!q||opts.length<2)return alert('Il faut une question et au moins deux choix.');
+polls.unshift({id:id(),question:q,options:opts,votes:opts.map(()=>[])});
+save();render();
+}
+function vote(pid,index){
+let p=polls.find(x=>x.id===pid);if(!p)return;
+if(p.votes.some(v=>v.includes(current)))return alert('Tu as déjà participé à ce sondage.');
+p.votes[index].push(current);save();render();
+}
+
+/* ASSISTANT PÉDAGOGIQUE */
+function aiPage(){
+return heading('🤖 CARDILAS IA','Ton espace d’aide aux apprentissages.')+
+`<div class="hero"><span class="pill">CARDILAS ACADEMY</span><h1>Apprends autrement !</h1><p>Prépare tes questions de cours et tes exercices.</p></div>
+<div class="card"><h3>Assistant pédagogique</h3>
+<label>Choisis une matière</label>
+<select id="aiSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+<textarea id="aiQuestion" placeholder="Ex. Explique-moi les équations du premier degré..."></textarea>
+<button class="btn" onclick="askAI()">Préparer ma question</button>
+<div id="aiAnswer" class="listitem muted">L’assistant en ligne sera connecté au backend CARDILAS IA.</div></div>
+<div class="grid">
+<div class="card"><h3>📖 Comprendre un cours</h3><p class="muted">Demande des explications adaptées à ta classe.</p></div>
+<div class="card"><h3>✍️ S'entraîner</h3><p class="muted">Prépare des exercices et des corrections.</p></div>
+<div class="card"><h3>🧠 Réviser</h3><p class="muted">Organise tes révisions par matière.</p></div>
+</div>`;
+}
+function askAI(){
+let q=document.getElementById('aiQuestion').value.trim();
+let s=document.getElementById('aiSubject').value;
+if(!q)return;
+document.getElementById('aiAnswer').textContent='Question préparée pour CARDILAS IA ('+s+') : '+q+' — Pour obtenir une réponse réelle, il faudra connecter le service IA sécurisé au backend.';
+}
+
+/* ANNONCES */
+function announcementsPage(){
+return heading('📢 Annonces scolaires','Informations et communications de démonstration.')+
+`<div class="card"><h3>Ajouter une annonce</h3>
+<label>Titre</label><input id="annTitle" placeholder="Titre de l'annonce">
+<textarea id="annText" placeholder="Contenu de l'annonce"></textarea>
+<label>Classe concernée</label><select id="annClass"><option>Toutes les classes</option>${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
+<button class="btn" onclick="addAnnouncement()">Publier l'annonce</button></div>
+${announcementList()}`;
+}
+function addAnnouncement(){
+let title=document.getElementById('annTitle').value.trim();
+let text=document.getElementById('annText').value.trim();
+if(!title||!text)return alert('Ajoute un titre et un contenu.');
+announcements.unshift({title,text,cl:document.getElementById('annClass').value,author:me().name,date:dateNow()});
+save();render();
+}
+function announcementList(limit=100){
+return announcements.slice(0,limit).map(a=>`<div class="card"><span class="badge">${esc(a.cl)}</span><h3>📢 ${esc(a.title)}</h3><p>${esc(a.text)}</p><small class="muted">${esc(a.author)} · ${esc(a.date)}</small></div>`).join('')||'<div class="card empty">Aucune annonce.</div>';
+}
+
+/* PROFIL */
+function profilePage(){
+let u=me();
+return heading('👤 Mon profil','Ton identité CARDILAS.')+
+`<div class="card"><div class="posthead"><div class="avatar" style="width:65px;height:65px;font-size:24px">${esc(u.name[0])}</div><div><h3>${esc(u.name)}</h3><span class="badge">${roleName(u.role)}</span></div></div>
+<div class="listitem">Nom d'utilisateur : <b>@${esc(u.username)}</b></div>
+<div class="listitem">Classe : <b>${esc(u.className||'—')}</b></div>
+<div class="listitem">Matière : <b>${esc(u.subject||'—')}</b></div>
+<div class="listitem">Poste demandé : <b>${esc(u.position||'—')}</b></div>
+<div class="listitem">Statut : <b>${u.status==='pending'?'En attente de validation':'Compte de démonstration'}</b></div>
+<div class="listitem">Inscription : ${esc(u.created)}</div></div>`;
+}
+
+/* NOTIFICATIONS */
+function notificationsPage(){
+let mine=notifications.filter(n=>n.user===current);
+mine.forEach(n=>n.read=true);save();
+return heading('🔔 Notifications','Les nouveautés de ton compte.')+
+`<div class="card">${mine.map(n=>`<div class="listitem">🔔 ${esc(n.text)}<br><small class="muted">${esc(n.date)}</small></div>`).join('')||'<div class="empty">Tu es à jour !</div>'}</div>`;
+}
+
+/* PARAMÈTRES */
+function settingsPage(){
+return heading('⚙️ Paramètres','Personnalise ton expérience.')+
+`<div class="card"><h3>🎨 Thèmes</h3><div class="row">
+${[['blue','Bleu royal'],['purple','Violet'],['green','Vert'],['orange','Orange'],['pink','Rose'],['dark','Sombre']].map(x=>`<button class="btn light" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}
+</div></div>
+<div class="card"><h3>🔐 Compte et sécurité</h3><p class="muted">Cette version est locale et ne dispose pas encore d'une authentification sécurisée.</p><button class="btn danger" onclick="logout()">Déconnexion</button></div>
+<div class="card"><h3>À propos</h3><b>CARDILAS · CEG 3 BOHICON</b><p class="muted">Apprendre, réussir, bâtir notre avenir.</p></div>`;
+}
+function setTheme(t){
+document.body.className=t==='blue'?'':t;
+localStorage.setItem('cd_theme',t);
+}
+
+/* ESPACE PROPRIÉTAIRE */
+function ownerPage(){
+return heading('👑 Espace propriétaire','Zone de démonstration : les droits de propriétaire doivent être définis et vérifiés côté serveur.')+
+`<div class="card"><h3>👥 Candidatures administratives</h3>
+<p class="muted">Les candidatures ci-dessous sont enregistrées localement. Cette page ne constitue pas un contrôle d'accès sécurisé.</p>
+${users.filter(u=>u.role==='admin').map(u=>`<div class="listitem"><b>${esc(u.name)}</b><br>${esc(u.position)}<br><span class="badge">${esc(u.status)}</span></div>`).join('')||'<p class="empty">Aucune candidature administrative.</p>'}
+</div>
+<div class="card"><h3>📊 Vue d'ensemble</h3>
+<div class="grid"><div class="stat">Comptes<strong>${users.length}</strong></div><div class="stat">Publications<strong>${posts.length}</strong></div><div class="stat">Annonces<strong>${announcements.length}</strong></div></div>
+</div>
+<div class="card"><h3>🔒 Gestion des accès</h3><p class="muted">L'approbation réelle des administrateurs, l'attribution des permissions et la nomination des responsables doivent être réalisées depuis le serveur avec une authentification du propriétaire.</p></div>`;
+}
+
+/* DÉMARRAGE */
+document.getElementById('regClass').innerHTML=CLASSES.map(x=>`<option>${x}</option>`).join('');
+let theme=localStorage.getItem('cd_theme');if(theme)setTheme(theme);
+if(current&&me())enter();
+else document.getElementById('auth').classList.remove('hidden');
 </script>
 </body>
 </html>
