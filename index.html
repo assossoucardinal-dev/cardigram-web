@@ -2,14 +2,21 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b70">
 <title>CARDILAS - CEG 3 BOHICON</title>
+
 <style>
 :root{
---blue:#1746a2;--deep:#071b50;--gold:#ffc83d;
---bg:#f1f4fb;--card:#fff;--txt:#172443;--muted:#78849c;
---line:#e4e9f2;--shadow:0 10px 30px #102b7012
+--blue:#1746a2;
+--deep:#071b50;
+--gold:#ffc83d;
+--bg:#f1f4fb;
+--card:#fff;
+--txt:#172443;
+--muted:#78849c;
+--line:#e4e9f2;
+--shadow:0 10px 30px #102b7012
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,sans-serif}
@@ -21,17 +28,9 @@ body.pink{--blue:#c23d82;--deep:#671a4c}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.topbar{
-height:68px;background:var(--card);display:flex;align-items:center;
-justify-content:space-between;padding:0 20px;position:sticky;top:0;
-z-index:10;box-shadow:var(--shadow)
-}
+.topbar{height:68px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:22px;font-weight:900}
-.logo{
-width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
-background:linear-gradient(135deg,#1648ad,#061741);color:white;
-border:2px solid var(--gold);font-weight:900;box-shadow:0 4px 14px #1746a255
-}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#1648ad,#061741);color:white;border:2px solid var(--gold);font-weight:900;font-size:12px}
 .top-actions{display:flex;gap:8px}
 .iconbtn{background:var(--bg);color:var(--txt);border:0;border-radius:12px;padding:11px}
 .layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;padding:20px}
@@ -43,7 +42,7 @@ main{min-width:0}
 .hero{background:linear-gradient(120deg,#071b50,#1746a2 65%,#5291ee);color:white;padding:28px;border-radius:23px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .hero h1{font-size:30px;margin:12px 0}
 .hero p{line-height:1.6;color:#e4edff;max-width:650px}
-.hero:after{content:"✦  ★  ✧  ✦";position:absolute;right:15px;bottom:10px;font-size:35px;color:#ffdc75}
+.hero:after{content:"✦ ★ ✧ ✦";position:absolute;right:15px;bottom:10px;font-size:35px;color:#ffdc75}
 .pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff20;border-radius:30px;padding:7px 12px;font-size:12px}
 .gold{color:var(--gold)}
 .section-title{font-size:21px;margin:24px 0 13px}
@@ -56,10 +55,8 @@ main{min-width:0}
 .btn.light{background:var(--bg);color:var(--blue);border:1px solid var(--line)}
 .btn.danger{background:#bd3045}
 .btn.full{width:100%}
-input,select,textarea{
-width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);
-background:var(--bg);color:var(--txt);margin:6px 0 13px;outline:none
-}
+button:disabled{opacity:.6;cursor:wait}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--txt);margin:6px 0 13px;outline:none}
 textarea{min-height:90px;resize:vertical}
 label{font-size:13px;font-weight:bold;color:var(--muted)}
 .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -76,7 +73,7 @@ label{font-size:13px;font-weight:bold;color:var(--muted)}
 .auth{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at top right,#4385e8,#071b50 70%)}
 .authbox{width:min(490px,100%);background:var(--card);padding:27px;border-radius:24px;box-shadow:0 25px 80px #0005}
 .authbrand{text-align:center;margin-bottom:20px}
-.authbrand .logo{width:75px;height:75px;font-size:25px;margin:auto}
+.authbrand .logo{width:85px;height:85px;font-size:15px;margin:auto}
 .authbrand h1{color:var(--blue);margin:12px 0 5px}
 .tabs{display:flex;gap:5px;background:var(--bg);padding:5px;border-radius:12px;margin:16px 0}
 .tabs button{flex:1;padding:11px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:bold}
@@ -88,8 +85,6 @@ label{font-size:13px;font-weight:bold;color:var(--muted)}
 table{border-collapse:collapse;width:100%;min-width:450px}
 td,th{padding:11px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
 th{color:var(--blue)}
-.story{display:inline-grid;justify-items:center;gap:6px;min-width:75px}
-.story .avatar{border:3px solid #e5ae28}
 @media(max-width:820px){
 .layout{grid-template-columns:1fr;padding:12px;padding-bottom:85px}
 .sidebar{display:none}
@@ -101,83 +96,120 @@ th{color:var(--blue)}
 @media(max-width:440px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}.brand{font-size:18px}}
 </style>
 </head>
+
 <body>
 
 <!-- CONNEXION ET INSCRIPTION -->
 <div id="auth" class="auth">
 <div class="authbox">
+
 <div class="authbrand">
-<div class="logo">C3</div>
+<div class="logo">CEG 3</div>
 <h1>CARDILAS</h1>
 <p class="muted">CEG 3 BOHICON</p>
 <p class="muted">Notre collège, notre communauté, notre réseau.</p>
 </div>
+
 <div class="tabs">
 <button id="tabLogin" class="active" onclick="showAuth('login')">Connexion</button>
 <button id="tabRegister" onclick="showAuth('register')">Inscription</button>
 </div>
+
 <form id="loginForm" onsubmit="login(event)">
-<label>Nom d'utilisateur</label>
-<input id="loginUser" required placeholder="Ton nom d'utilisateur">
-<button class="btn full">Se connecter</button>
+<label>Adresse e-mail</label>
+<input id="loginEmail" type="email" required placeholder="Ton adresse e-mail">
+
+<label>Mot de passe</label>
+<input id="loginPassword" type="password" required placeholder="Ton mot de passe">
+
+<button class="btn full" type="submit">Se connecter</button>
 </form>
+
 <form id="registerForm" class="hidden" onsubmit="register(event)">
-<label>Nom complet</label>
+
+<label>Prénom et nom</label>
 <input id="regName" required maxlength="60" placeholder="Prénom et nom">
-<label>Nom d'utilisateur</label>
-<input id="regUser" required minlength="3" maxlength="24" placeholder="Ex. cardinal03">
+
+<label>Adresse e-mail</label>
+<input id="regEmail" type="email" required placeholder="Ton adresse e-mail">
+
+<label>Mot de passe</label>
+<input id="regPassword" type="password" required minlength="6" placeholder="Au moins 6 caractères">
+
+<label>Confirmer le mot de passe</label>
+<input id="regPasswordConfirm" type="password" required minlength="6" placeholder="Répète ton mot de passe">
+
 <label>Type de compte</label>
 <select id="regRole" onchange="roleFields()">
 <option value="student">Élève</option>
 <option value="teacher">Professeur</option>
 <option value="admin">Administration</option>
 </select>
+
 <div id="studentFields">
 <label>Classe</label>
-<select id="regClass"></select>
+<select id="regClass" required>
+<option value="">Chargement des classes...</option>
+</select>
 </div>
+
 <div id="teacherFields" class="hidden">
 <label>Matière enseignée</label>
 <input id="regSubject" placeholder="Mathématiques, Français...">
 </div>
+
 <div id="adminFields" class="hidden">
 <label>Poste demandé</label>
 <select id="regPosition">
-<option>Directeur</option><option>Censeur</option>
-<option>Comptable</option><option>Surveillant général</option>
-<option>Secrétaire administratif</option><option>Responsable documentation</option>
-<option>Responsable scolarité</option><option>Autre</option>
+<option>Directeur</option>
+<option>Censeur</option>
+<option>Comptable</option>
+<option>Surveillant général</option>
+<option>Secrétaire administratif</option>
+<option>Responsable documentation</option>
+<option>Responsable scolarité</option>
+<option>Autre</option>
 </select>
-<p class="muted">La candidature restera en attente d'approbation.</p>
+<p class="muted">Ta candidature devra être approuvée par le propriétaire de CARDILAS.</p>
 </div>
-<button class="btn goldbtn full">Créer mon compte</button>
+
+<button class="btn goldbtn full" type="submit">Créer mon compte CARDILAS</button>
 </form>
+
 <p id="authMessage" class="muted"></p>
-<p class="muted" style="font-size:11px">Démonstration locale. Ne saisis pas d'informations personnelles sensibles.</p>
+<p class="muted" style="font-size:11px">Compte sécurisé par le serveur CARDILAS et Supabase.</p>
+
 </div>
 </div>
 
 <!-- APPLICATION -->
 <div id="app" class="hidden">
+
 <header class="topbar">
-<div class="brand"><div class="logo">C3</div>CARDILAS</div>
+<div class="brand"><div class="logo">CEG 3</div>CARDILAS</div>
 <div class="top-actions">
 <button class="iconbtn" onclick="go('notifications')">🔔</button>
 <button class="iconbtn" onclick="go('settings')">🎨</button>
 <button class="iconbtn" onclick="logout()">↪</button>
 </div>
 </header>
+
 <div class="layout">
 <aside class="sidebar">
 <div class="posthead">
 <div class="avatar" id="sideAvatar">C</div>
-<div><b id="sideName">Utilisateur</b><br><small class="muted" id="sideRole">Élève</small></div>
+<div>
+<b id="sideName">Utilisateur</b><br>
+<small class="muted" id="sideRole">Élève</small>
+</div>
 </div>
 <hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
 <div id="sideNav"></div>
 </aside>
+
 <main id="content"></main>
 </div>
+
 <nav class="bottomnav" id="mobileNav"></nav>
 </div>
 
@@ -192,11 +224,18 @@ th{color:var(--blue)}
 </div>
 
 <script>
-/* DONNÉES LOCALES */
-let CLASSES = [];
+/* CONFIGURATION */
 const API_BASE = 'https://cardigram-server.onrender.com';
-const SUBJECTS=['Mathématiques','Français','Anglais','Histoire-Géographie','Sciences physiques','SVT','Informatique','EPS'];
-const COLORS=[
+
+let CLASSES = [];
+let CLASS_ROWS = [];
+
+const SUBJECTS = [
+'Mathématiques','Français','Anglais','Histoire-Géographie',
+'Sciences physiques','SVT','Informatique','EPS'
+];
+
+const COLORS = [
 'linear-gradient(135deg,#1746a2,#538cf0)',
 'linear-gradient(135deg,#742fc0,#d66be9)',
 'linear-gradient(135deg,#087d62,#58c99c)',
@@ -205,531 +244,1070 @@ const COLORS=[
 'linear-gradient(135deg,#14213d,#455b7d)',
 'linear-gradient(135deg,#e33b4e,#ff916a)'
 ];
-const NAV=[
-['home','🏠','Accueil'],['posts','🌟','Publications'],
-['stories','⭕','Stories'],['classes','🏫','Classes'],
-['timetable','📅','Emplois du temps'],['assignments','📝','Devoirs'],
-['exams','📋','Examens'],['grades','🎓','Résultats'],
-['library','📚','Bibliothèque'],['groups','👥','Groupes'],
-['messages','💬','Messagerie'],['polls','📊','Sondages'],
-['ai','🤖','CARDILAS IA'],['announcements','📢','Annonces'],
-['profile','👤','Profil'],['settings','⚙️','Paramètres']
+
+const NAV = [
+['home','🏠','Accueil'],
+['posts','🌟','Publications'],
+['stories','⭕','Stories'],
+['classes','🏫','Classes'],
+['timetable','📅','Emplois du temps'],
+['assignments','📝','Devoirs'],
+['exams','📋','Examens'],
+['grades','🎓','Résultats'],
+['library','📚','Bibliothèque'],
+['groups','👥','Groupes'],
+['messages','💬','Messagerie'],
+['polls','📊','Sondages'],
+['ai','🤖','CARDILAS IA'],
+['announcements','📢','Annonces'],
+['profile','👤','Profil'],
+['settings','⚙️','Paramètres']
 ];
-let users=load('cd_users',[]);
-let posts=load('cd_posts',[]);
-let comments=load('cd_comments',{});
-let messages=load('cd_messages',[]);
-let stories=load('cd_stories',[]);
-let polls=load('cd_polls',[]);
-let assignments=load('cd_assignments',[]);
-let exams=load('cd_exams',[]);
-let timetables=load('cd_timetables',[]);
-let resources=load('cd_resources',[]);
-let announcements=load('cd_announcements',[]);
-let notifications=load('cd_notifications',[]);
-let grades=load('cd_grades',[]);
-let current=localStorage.getItem('cd_current')||'';
-let page='home',postColor=COLORS[0];
 
-function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+/* DONNÉES LOCALES DE DÉMONSTRATION */
+let users = load('cd_users',[]);
+let posts = load('cd_posts',[]);
+let comments = load('cd_comments',{});
+let messages = load('cd_messages',[]);
+let stories = load('cd_stories',[]);
+let polls = load('cd_polls',[]);
+let assignments = load('cd_assignments',[]);
+let exams = load('cd_exams',[]);
+let timetables = load('cd_timetables',[]);
+let resources = load('cd_resources',[]);
+let announcements = load('cd_announcements',[]);
+let notifications = load('cd_notifications',[]);
+let grades = load('cd_grades',[]);
+
+let current = localStorage.getItem('cd_current') || '';
+let page = 'home';
+let postColor = COLORS[0];
+
+function load(k,f){
+  try{return JSON.parse(localStorage.getItem(k)) ?? f}
+  catch(e){return f}
+}
+
 function save(){
-const data={cd_users:users,cd_posts:posts,cd_comments:comments,cd_messages:messages,
-cd_stories:stories,cd_polls:polls,cd_assignments:assignments,cd_exams:exams,
-cd_timetables:timetables,cd_resources:resources,cd_announcements:announcements,
-cd_notifications:notifications,cd_grades:grades};
-Object.keys(data).forEach(k=>localStorage.setItem(k,JSON.stringify(data[k])));
+  const data = {
+    cd_users:users,
+    cd_posts:posts,
+    cd_comments:comments,
+    cd_messages:messages,
+    cd_stories:stories,
+    cd_polls:polls,
+    cd_assignments:assignments,
+    cd_exams:exams,
+    cd_timetables:timetables,
+    cd_resources:resources,
+    cd_announcements:announcements,
+    cd_notifications:notifications,
+    cd_grades:grades
+  };
+  Object.keys(data).forEach(k=>{
+    localStorage.setItem(k,JSON.stringify(data[k]));
+  });
 }
-function me(){return users.find(u=>u.username===current)}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function id(){return Date.now()+Math.floor(Math.random()*999)}
-function dateNow(){return new Date().toLocaleString('fr-FR')}
-function roleName(r){return {student:'Élève',teacher:'Professeur',admin:'Administration',owner:'Propriétaire'}[r]||r}
 
-/* AUTHENTIFICATION DE DÉMONSTRATION */
+function me(){
+  return users.find(u=>u.username===current);
+}
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function id(){
+  return Date.now()+Math.floor(Math.random()*999);
+}
+
+function dateNow(){
+  return new Date().toLocaleString('fr-FR');
+}
+
+function roleName(r){
+  return {
+    student:'Élève',
+    teacher:'Professeur',
+    admin:'Administration',
+    owner:'Propriétaire'
+  }[r]||r;
+}
+
+/* AFFICHAGE CONNEXION / INSCRIPTION */
 function showAuth(mode){
-document.getElementById('loginForm').classList.toggle('hidden',mode!=='login');
-document.getElementById('registerForm').classList.toggle('hidden',mode!=='register');
-document.getElementById('tabLogin').classList.toggle('active',mode==='login');
-document.getElementById('tabRegister').classList.toggle('active',mode==='register');
-document.getElementById('authMessage').textContent='';
+  document.getElementById('loginForm').classList.toggle('hidden',mode!=='login');
+  document.getElementById('registerForm').classList.toggle('hidden',mode!=='register');
+  document.getElementById('tabLogin').classList.toggle('active',mode==='login');
+  document.getElementById('tabRegister').classList.toggle('active',mode==='register');
+  document.getElementById('authMessage').textContent='';
 }
+
 function roleFields(){
-let r=document.getElementById('regRole').value;
-['student','teacher','admin'].forEach(x=>document.getElementById(x+'Fields').classList.toggle('hidden',x!==r));
+  const role = document.getElementById('regRole').value;
+  ['student','teacher','admin'].forEach(x=>{
+    document.getElementById(x+'Fields').classList.toggle('hidden',x!==role);
+  });
 }
-function register(e){
-e.preventDefault();
-let username=document.getElementById('regUser').value.trim().toLowerCase();
-if(users.some(u=>u.username===username))return alert('Ce nom existe déjà.');
-let role=document.getElementById('regRole').value;
-let user={
-name:document.getElementById('regName').value.trim(),
-username,role,
-className:role==='student'?document.getElementById('regClass').value:'',
-subject:role==='teacher'?document.getElementById('regSubject').value.trim():'',
-position:role==='admin'?document.getElementById('regPosition').value:'',
-status:role==='admin'?'pending':'demo',
-created:dateNow()
-};
-users.push(user);current=username;localStorage.setItem('cd_current',current);save();enter();
-alert(role==='admin'?'Ta candidature est enregistrée en attente.':'Bienvenue dans CARDILAS !');
+
+/* INSCRIPTION RÉELLE PAR SUPABASE */
+async function register(e){
+  e.preventDefault();
+
+  const message = document.getElementById('authMessage');
+  const button = document.querySelector('#registerForm button[type="submit"]');
+
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const confirmation = document.getElementById('regPasswordConfirm').value;
+  const role = document.getElementById('regRole').value;
+
+  if(password !== confirmation){
+    message.textContent = "Les deux mots de passe ne correspondent pas.";
+    return;
+  }
+
+  if(password.length < 6){
+    message.textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+    return;
+  }
+
+  if(!name || !email){
+    message.textContent = "Remplis tous les champs obligatoires.";
+    return;
+  }
+
+  const parts = name.split(/\s+/);
+  const first_name = parts.shift();
+  const last_name = parts.join(' ') || first_name;
+
+  const classSelect = document.getElementById('regClass');
+  const class_id = role === 'student' ? Number(classSelect.value) : null;
+
+  if(role === 'student' && (!class_id || !Number.isFinite(class_id))){
+    message.textContent = "Choisis une classe avant de continuer.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Création du compte...";
+  message.textContent = "Connexion au serveur CARDILAS...";
+
+  try{
+    const response = await fetch(API_BASE+'/api/auth/register',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        first_name,
+        last_name,
+        email,
+        password,
+        role,
+        class_id
+      })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || data.success === false){
+      throw new Error(data.message || data.error || "Impossible de créer le compte.");
+    }
+
+    const authUser = data.user || data.data?.user;
+    const session = data.session || data.data?.session;
+    const profile = data.profile || data.data?.profile || {};
+
+    if(session?.access_token){
+      localStorage.setItem('cd_access_token',session.access_token);
+    }
+
+    if(!session?.access_token){
+      message.textContent =
+        "Compte créé ! Vérifie ton adresse e-mail si Supabase demande une confirmation, puis connecte-toi.";
+      showAuth('login');
+      document.getElementById('authMessage').textContent =
+        "Compte créé. Confirme ton adresse e-mail si nécessaire avant de te connecter.";
+      return;
+    }
+
+    const user = {
+      name,
+      username:email,
+      email,
+      role,
+      className:role==='student'
+        ? classSelect.selectedOptions[0]?.textContent || ''
+        : '',
+      subject:document.getElementById('regSubject').value.trim(),
+      position:document.getElementById('regPosition').value,
+      status:profile.account_status || (role==='admin'?'pending':'approved'),
+      userId:authUser?.id || profile.id || '',
+      created:dateNow()
+    };
+
+    users = users.filter(u=>u.email!==email);
+    users.push(user);
+    current = email;
+
+    localStorage.setItem('cd_current',current);
+    save();
+
+    if(role==='admin' || user.status==='pending'){
+      logout();
+      document.getElementById('authMessage').textContent =
+        "Ta candidature a été enregistrée. Elle attend la validation du propriétaire.";
+      return;
+    }
+
+    enter();
+
+  }catch(error){
+    message.textContent = error.message || "Erreur de connexion au serveur.";
+  }finally{
+    button.disabled = false;
+    button.textContent = "Créer mon compte CARDILAS";
+  }
 }
-function login(e){
-e.preventDefault();
-let username=document.getElementById('loginUser').value.trim().toLowerCase();
-if(!users.some(u=>u.username===username)){
-document.getElementById('authMessage').textContent='Compte introuvable sur cet appareil. Inscris-toi d’abord.';
-return;
+
+/* CONNEXION RÉELLE PAR SUPABASE */
+async function login(e){
+  e.preventDefault();
+
+  const message = document.getElementById('authMessage');
+  const button = document.querySelector('#loginForm button');
+
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+
+  button.disabled = true;
+  button.textContent = "Connexion...";
+  message.textContent = "Vérification des identifiants...";
+
+  try{
+    const response = await fetch(API_BASE+'/api/auth/login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,password})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || data.success === false){
+      throw new Error(data.message || data.error || "Identifiants incorrects.");
+    }
+
+    const authUser = data.user || data.data?.user;
+    const profile = data.profile || data.data?.profile || {};
+    const session = data.session || data.data?.session;
+
+    if(session?.access_token){
+      localStorage.setItem('cd_access_token',session.access_token);
+    }
+
+    const classRecord = CLASS_ROWS.find(c=>
+      Number(c.id)===Number(profile.class_id)
+    );
+
+    const name = [profile.first_name,profile.last_name]
+      .filter(Boolean).join(' ') || authUser?.email || email;
+
+    const user = {
+      name,
+      username:email,
+      email,
+      role:profile.role || 'student',
+      className:classRecord?.name || '',
+      subject:'',
+      position:'',
+      status:profile.account_status || 'approved',
+      userId:authUser?.id || profile.id || '',
+      created:dateNow()
+    };
+
+    if(user.status==='pending'){
+      throw new Error("Ton compte est en attente de validation.");
+    }
+
+    users = users.filter(u=>u.email!==email);
+    users.push(user);
+
+    current = email;
+    localStorage.setItem('cd_current',current);
+    save();
+
+    enter();
+
+  }catch(error){
+    message.textContent = error.message || "Connexion impossible.";
+  }finally{
+    button.disabled = false;
+    button.textContent = "Se connecter";
+  }
 }
-current=username;localStorage.setItem('cd_current',current);enter();
-}
+
 function logout(){
-current='';localStorage.removeItem('cd_current');
-document.getElementById('app').classList.add('hidden');
-document.getElementById('auth').classList.remove('hidden');
-showAuth('login');
+  current = '';
+  localStorage.removeItem('cd_current');
+  localStorage.removeItem('cd_access_token');
+
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('auth').classList.remove('hidden');
+
+  document.getElementById('loginPassword').value = '';
+  showAuth('login');
 }
-function enter(){
-if(!me())return;
-document.getElementById('auth').classList.add('hidden');
-document.getElementById('app').classList.remove('hidden');
-document.getElementById('sideName').textContent=me().name;
-document.getElementById('sideAvatar').textContent=me().name[0].toUpperCase();
-document.getElementById('sideRole').textContent=roleName(me().role);
-buildNav();render();
-}
+
+/* NAVIGATION */
 function buildNav(){
-let html=NAV.map(n=>`<button class="navbtn ${page===n[0]?'active':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
-document.getElementById('sideNav').innerHTML=html+
-`<button class="navbtn" onclick="go('owner')"><span>👑</span>Espace propriétaire</button>`;
-document.getElementById('mobileNav').innerHTML=NAV.slice(0,5).map(n=>`<button onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+  const html = NAV.map(n=>
+    `<button class="navbtn ${page===n[0]?'active':''}" onclick="go('${n[0]}')">
+      <span>${n[1]}</span>${n[2]}
+    </button>`
+  ).join('');
+
+  document.getElementById('sideNav').innerHTML =
+    html + `<button class="navbtn" onclick="go('owner')"><span>👑</span>Espace propriétaire</button>`;
+
+  document.getElementById('mobileNav').innerHTML =
+    NAV.slice(0,5).map(n=>
+      `<button onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`
+    ).join('');
 }
-function go(p){page=p;buildNav();render();window.scrollTo(0,0)}
-function heading(t,s=''){return `<h2 class="section-title">${t}</h2>${s?`<p class="muted">${s}</p>`:''}`}
-function card(t,body){return `<div class="card"><h3>${t}</h3>${body}</div>`}
+
+function go(p){
+  page = p;
+  buildNav();
+  render();
+  window.scrollTo(0,0);
+}
+
+function heading(t,s=''){
+  return `<h2 class="section-title">${t}</h2>${s?`<p class="muted">${s}</p>`:''}`;
+}
+
+function card(t,body){
+  return `<div class="card"><h3>${t}</h3>${body}</div>`;
+}
+
 function openModal(t,h){
-document.getElementById('modalTitle').textContent=t;
-document.getElementById('modalContent').innerHTML=h;
-document.getElementById('modal').classList.remove('hidden');
+  document.getElementById('modalTitle').textContent=t;
+  document.getElementById('modalContent').innerHTML=h;
+  document.getElementById('modal').classList.remove('hidden');
 }
-function closeModal(){document.getElementById('modal').classList.add('hidden')}
+
+function closeModal(){
+  document.getElementById('modal').classList.add('hidden');
+}
+
 function notice(user,text){
-notifications.unshift({user,text,date:dateNow(),read:false});save();
+  notifications.unshift({user,text,date:dateNow(),read:false});
+  save();
+}
+
+/* ENTRÉE DANS L'APPLICATION */
+function enter(){
+  const u = me();
+  if(!u)return;
+
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+
+  document.getElementById('sideName').textContent = u.name;
+  document.getElementById('sideAvatar').textContent = u.name[0].toUpperCase();
+  document.getElementById('sideRole').textContent = roleName(u.role);
+
+  buildNav();
+  render();
 }
 
 /* AFFICHAGE DES PAGES */
 function render(){
-let u=me();if(!u)return;
-let c=document.getElementById('content');
-switch(page){
-case 'home':c.innerHTML=homePage();break;
-case 'posts':c.innerHTML=postsPage();break;
-case 'stories':c.innerHTML=storiesPage();break;
-case 'classes':c.innerHTML=classesPage();break;
-case 'timetable':c.innerHTML=timetablePage();break;
-case 'assignments':c.innerHTML=assignmentsPage();break;
-case 'exams':c.innerHTML=examsPage();break;
-case 'grades':c.innerHTML=gradesPage();break;
-case 'library':c.innerHTML=libraryPage();break;
-case 'groups':c.innerHTML=groupsPage();break;
-case 'messages':c.innerHTML=messagesPage();break;
-case 'polls':c.innerHTML=pollsPage();break;
-case 'ai':c.innerHTML=aiPage();break;
-case 'announcements':c.innerHTML=announcementsPage();break;
-case 'profile':c.innerHTML=profilePage();break;
-case 'settings':c.innerHTML=settingsPage();break;
-case 'notifications':c.innerHTML=notificationsPage();break;
-case 'owner':c.innerHTML=ownerPage();break;
-default:c.innerHTML=homePage();
-}
+  const u = me();
+  if(!u)return;
+
+  const c = document.getElementById('content');
+
+  switch(page){
+    case 'home':c.innerHTML=homePage();break;
+    case 'posts':c.innerHTML=postsPage();break;
+    case 'stories':c.innerHTML=storiesPage();break;
+    case 'classes':c.innerHTML=classesPage();break;
+    case 'timetable':c.innerHTML=timetablePage();break;
+    case 'assignments':c.innerHTML=assignmentsPage();break;
+    case 'exams':c.innerHTML=examsPage();break;
+    case 'grades':c.innerHTML=gradesPage();break;
+    case 'library':c.innerHTML=libraryPage();break;
+    case 'groups':c.innerHTML=groupsPage();break;
+    case 'messages':c.innerHTML=messagesPage();break;
+    case 'polls':c.innerHTML=pollsPage();break;
+    case 'ai':c.innerHTML=aiPage();break;
+    case 'announcements':c.innerHTML=announcementsPage();break;
+    case 'profile':c.innerHTML=profilePage();break;
+    case 'settings':c.innerHTML=settingsPage();break;
+    case 'notifications':c.innerHTML=notificationsPage();break;
+    case 'owner':c.innerHTML=ownerPage();break;
+    default:c.innerHTML=homePage();
+  }
 }
 
 /* ACCUEIL */
 function homePage(){
-return `<section class="hero">
-<span class="pill">⭐ CEG 3 BOHICON</span>
-<h1>Bienvenue, ${esc(me().name.split(' ')[0])} !</h1>
-<p>Apprendre, réussir et bâtir notre avenir. Découvre ton espace scolaire et retrouve ta communauté.</p>
-<strong class="gold">✦ Notre collège, notre communauté, notre réseau.</strong>
-</section>
-${heading('Ton tableau de bord','Toutes les activités de ton espace CARDILAS.')}
-<div class="grid">
-<div class="stat">👥<strong>${users.length}</strong><small>Comptes sur cet appareil</small></div>
-<div class="stat">🌟<strong>${posts.length}</strong><small>Publications</small></div>
-<div class="stat">📚<strong>${resources.length}</strong><small>Ressources ajoutées</small></div>
-<div class="stat">📝<strong>${assignments.length}</strong><small>Devoirs</small></div>
-<div class="stat">📋<strong>${exams.length}</strong><small>Examens</small></div>
-<div class="stat">🔔<strong>${notifications.filter(n=>n.user===current&&!n.read).length}</strong><small>Notifications non lues</small></div>
-</div>
-${heading('Accès rapides')}
-<div class="grid">${[
-['posts','🌈','Publier'],['timetable','📅','Emploi du temps'],
-['assignments','📝','Devoirs'],['library','📚','Bibliothèque'],
-['messages','💬','Messagerie'],['ai','🤖','CARDILAS IA']
-].map(x=>`<button class="card" style="text-align:left;color:var(--txt)" onclick="go('${x[0]}')"><div style="font-size:30px">${x[1]}</div><b>${x[2]}</b><p class="muted">Ouvrir →</p></button>`).join('')}</div>
-${heading('Fil d’actualité')}
-${postList(3)}
-${heading('Annonces récentes')}
-${announcementList(3)}`;
+  return `<section class="hero">
+    <span class="pill">⭐ CEG 3 BOHICON</span>
+    <h1>Bienvenue, ${esc(me().name.split(' ')[0])} !</h1>
+    <p>Apprendre, réussir et bâtir notre avenir. Découvre ton espace scolaire et retrouve ta communauté.</p>
+    <strong class="gold">✦ Notre collège, notre communauté, notre réseau.</strong>
+  </section>
+  ${heading('Ton tableau de bord','Toutes les activités de ton espace CARDILAS.')}
+  <div class="grid">
+    <div class="stat">👥<strong>${users.length}</strong><small>Comptes sur cet appareil</small></div>
+    <div class="stat">🌟<strong>${posts.length}</strong><small>Publications</small></div>
+    <div class="stat">📚<strong>${resources.length}</strong><small>Ressources ajoutées</small></div>
+    <div class="stat">📝<strong>${assignments.length}</strong><small>Devoirs</small></div>
+    <div class="stat">📋<strong>${exams.length}</strong><small>Examens</small></div>
+    <div class="stat">🔔<strong>${notifications.filter(n=>n.user===current&&!n.read).length}</strong><small>Notifications non lues</small></div>
+  </div>
+  ${heading('Accès rapides')}
+  <div class="grid">
+    ${[
+      ['posts','🌈','Publier'],
+      ['timetable','📅','Emploi du temps'],
+      ['assignments','📝','Devoirs'],
+      ['library','📚','Bibliothèque'],
+      ['messages','💬','Messagerie'],
+      ['ai','🤖','CARDILAS IA']
+    ].map(x=>
+      `<button class="card" style="text-align:left;color:var(--txt)" onclick="go('${x[0]}')">
+        <div style="font-size:30px">${x[1]}</div>
+        <b>${x[2]}</b><p class="muted">Ouvrir →</p>
+      </button>`
+    ).join('')}
+  </div>
+  ${heading('Fil d’actualité')}
+  ${postList(3)}
+  ${heading('Annonces récentes')}
+  ${announcementList(3)}`;
 }
 
 /* PUBLICATIONS */
 function postsPage(){
-return heading('🌟 Réseau CARDILAS','Partage tes idées, tes réussites et tes actualités.')+
-`<div class="card"><h3>Créer une publication</h3>
-<textarea id="postText" maxlength="700" placeholder="Quoi de neuf dans ta communauté ?"></textarea>
-<label>Choisir le fond</label><div class="colors">${COLORS.map((x,i)=>`<button class="colorpick" style="background:${x}" onclick="chooseColor(${i})"></button>`).join('')}</div>
-<button class="btn" onclick="publish()">＋ Publier</button>
-</div>${postList()}`;
+  return heading('🌟 Réseau CARDILAS','Partage tes idées, tes réussites et tes actualités.')+
+  `<div class="card">
+    <h3>Créer une publication</h3>
+    <textarea id="postText" maxlength="700" placeholder="Quoi de neuf dans ta communauté ?"></textarea>
+    <label>Choisir le fond</label>
+    <div class="colors">
+      ${COLORS.map((x,i)=>
+        `<button class="colorpick" style="background:${x}" onclick="chooseColor(${i})"></button>`
+      ).join('')}
+    </div>
+    <button class="btn" onclick="publish()">＋ Publier</button>
+  </div>${postList()}`;
 }
-function chooseColor(i){postColor=COLORS[i]}
+
+function chooseColor(i){
+  postColor = COLORS[i];
+}
+
 function publish(){
-let text=document.getElementById('postText').value.trim();
-if(!text)return alert('Écris quelque chose avant de publier.');
-posts.unshift({id:id(),user:current,name:me().name,text,color:postColor,likes:[],date:dateNow()});
-save();render();
+  const text = document.getElementById('postText').value.trim();
+  if(!text)return alert('Écris quelque chose avant de publier.');
+
+  posts.unshift({
+    id:id(),
+    user:current,
+    name:me().name,
+    text,
+    color:postColor,
+    date:dateNow(),
+    likes:[],
+    comments:[]
+  });
+
+  save();
+  render();
 }
+
 function postList(limit=100){
-return posts.slice(0,limit).map(p=>`
-<article class="card">
-<div class="posthead"><div class="avatar">${esc(p.name[0])}</div><div><b>${esc(p.name)}</b><br><small class="muted">@${esc(p.user)} · ${esc(p.date)}</small></div></div>
-<div class="postbg" style="background:${p.color}">${esc(p.text)}</div>
-<small class="muted">${p.likes.length} réaction(s) · ${(comments[p.id]||[]).length} commentaire(s)</small>
-<div class="actions">
-<button onclick="likePost(${p.id})">❤️ Réagir</button>
-<button onclick="commentPost(${p.id})">💬 Commenter</button>
-<button onclick="sharePost(${p.id})">↗ Partager</button>
-</div>
-${(comments[p.id]||[]).map(x=>`<div class="listitem"><b>${esc(x.name)}</b> : ${esc(x.text)}</div>`).join('')}
-</article>`).join('')||'<div class="card empty">🌟 Aucune publication pour le moment.</div>';
+  return posts.slice(0,limit).map(p=>
+    `<div class="card">
+      <div class="posthead">
+        <div class="avatar">${esc(p.name?.[0]||'C')}</div>
+        <div><b>${esc(p.name)}</b><br><small class="muted">${esc(p.date)}</small></div>
+      </div>
+      <div class="postbg" style="background:${p.color||COLORS[0]}">${esc(p.text)}</div>
+      <div class="actions">
+        <button onclick="likePost(${p.id})">👍 ${p.likes?.length||0} J'aime</button>
+        <button onclick="commentPost(${p.id})">💬 Commenter</button>
+        <button onclick="sharePost(${p.id})">↗ Partager</button>
+      </div>
+      ${(p.comments||[]).map(c=>`<div class="listitem"><b>${esc(c.name)}</b> : ${esc(c.text)}</div>`).join('')}
+    </div>`
+  ).join('') || '<div class="card empty">Aucune publication pour le moment.</div>';
 }
+
 function likePost(pid){
-let p=posts.find(x=>x.id===pid);if(!p)return;
-let i=p.likes.indexOf(current);
-if(i>=0)p.likes.splice(i,1);else p.likes.push(current);
-save();render();
+  const p=posts.find(x=>x.id===pid);
+  if(!p)return;
+  p.likes=p.likes||[];
+  if(p.likes.includes(current))p.likes=p.likes.filter(x=>x!==current);
+  else p.likes.push(current);
+  save();
+  render();
 }
+
 function commentPost(pid){
-openModal('Commenter',`<textarea id="commentText" maxlength="300" placeholder="Ton commentaire..."></textarea><button class="btn full" onclick="saveComment(${pid})">Envoyer</button>`);
+  const p=posts.find(x=>x.id===pid);
+  if(!p)return;
+  openModal('Commenter',`
+    <textarea id="commentText" placeholder="Écris ton commentaire..."></textarea>
+    <button class="btn full" onclick="saveComment(${pid})">Envoyer</button>
+  `);
 }
+
 function saveComment(pid){
-let t=document.getElementById('commentText').value.trim();if(!t)return;
-comments[pid]=comments[pid]||[];
-comments[pid].push({name:me().name,text:t});
-save();closeModal();render();
+  const text=document.getElementById('commentText').value.trim();
+  if(!text)return;
+  const p=posts.find(x=>x.id===pid);
+  if(!p)return;
+  p.comments=p.comments||[];
+  p.comments.push({name:me().name,text});
+  save();
+  closeModal();
+  render();
 }
+
 function sharePost(pid){
-let p=posts.find(x=>x.id===pid);if(!p)return;
-openModal('Partager',`<p>${esc(p.text)}</p><button class="btn full" onclick="closeModal()">Fermer</button>`);
+  const p=posts.find(x=>x.id===pid);
+  if(!p)return;
+  openModal('Partager',`<p>${esc(p.text)}</p><button class="btn full" onclick="closeModal()">Fermer</button>`);
 }
 
 /* STORIES */
 function storiesPage(){
-return heading('⭕ Stories','Petites actualités temporaires de ta communauté.')+
-`<div class="card"><h3>Ajouter une story</h3><input id="storyText" maxlength="180" placeholder="Ton actualité en quelques mots"><button class="btn" onclick="addStory()">Publier ma story</button></div>
-<div class="grid">${stories.filter(s=>Date.now()-s.time<86400000).map(s=>`<div class="card"><div class="posthead"><div class="avatar">${esc(s.name[0])}</div><b>${esc(s.name)}</b></div><p>${esc(s.text)}</p><small class="muted">Story récente</small></div>`).join('')||'<div class="card empty">Aucune story pour le moment.</div>'}</div>`;
+  return heading('⭕ Stories','Petites actualités temporaires de ta communauté.')+
+  `<div class="card">
+    <h3>Ajouter une story</h3>
+    <input id="storyText" maxlength="180" placeholder="Ton actualité en quelques mots">
+    <button class="btn" onclick="addStory()">Publier ma story</button>
+  </div>
+  <div class="grid">
+    ${stories.filter(s=>Date.now()-s.time<86400000).map(s=>
+      `<div class="card">
+        <div class="posthead"><div class="avatar">${esc(s.name[0])}</div><b>${esc(s.name)}</b></div>
+        <p>${esc(s.text)}</p><small class="muted">Story récente</small>
+      </div>`
+    ).join('') || '<div class="card empty">Aucune story pour le moment.</div>'}
+  </div>`;
 }
+
 function addStory(){
-let t=document.getElementById('storyText').value.trim();if(!t)return;
-stories.unshift({user:current,name:me().name,text:t,time:Date.now()});
-save();render();
+  const t=document.getElementById('storyText').value.trim();
+  if(!t)return;
+  stories.unshift({user:current,name:me().name,text:t,time:Date.now()});
+  save();
+  render();
 }
 
 /* CLASSES */
 function classesPage(){
-return heading('🏫 Les classes','Explore les espaces de classe.')+
-`<div class="grid">${CLASSES.map((x,i)=>`<div class="card"><div style="font-size:30px">${['📘','📗','📙','📕'][i%4]}</div><h3>${x}</h3><p class="muted">Espace de classe</p><button class="btn light" onclick="classDetails('${x}')">Découvrir</button></div>`).join('')}</div>`;
+  return heading('🏫 Les classes','Explore les espaces de classe.')+
+  `<div class="grid">
+    ${CLASSES.map((x,i)=>
+      `<div class="card">
+        <div style="font-size:30px">${['📘','📗','📙','📕'][i%4]}</div>
+        <h3>${esc(x)}</h3>
+        <p class="muted">Espace de classe</p>
+        <button class="btn light" onclick="classDetails('${esc(x)}')">Découvrir</button>
+      </div>`
+    ).join('')}
+  </div>`;
 }
+
 function classDetails(cl){
-openModal('Classe '+cl,`<p>Bienvenue dans l’espace ${esc(cl)}.</p><p class="muted">Les groupes et contenus partagés seront activés avec le serveur.</p>`);
+  openModal('Classe '+cl,`
+    <p>Bienvenue dans l’espace ${esc(cl)}.</p>
+    <p class="muted">Les groupes et contenus partagés seront progressivement connectés au serveur.</p>
+  `);
 }
 
 /* EMPLOIS DU TEMPS */
 function timetablePage(){
-return heading('📅 Emplois du temps','Consulte les horaires ou ajoute un exemple local.')+
-`<div class="card"><label>Classe</label><select id="timeClass">${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Jour</label><select id="timeDay">${['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'].map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Heure</label><input id="timeHour" placeholder="08h00 - 09h00">
-<label>Matière</label><select id="timeSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Enseignant</label><input id="timeTeacher" placeholder="Nom du professeur">
-<button class="btn" onclick="addTimetable()">Ajouter une séance</button></div>
-${timetableList()}`;
+  return heading('📅 Emplois du temps','Consulte les horaires ou ajoute un exemple local.')+
+  `<div class="card">
+    <label>Classe</label>
+    <select id="timeClass">${CLASSES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+    <label>Jour</label>
+    <select id="timeDay">${['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'].map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Heure</label><input id="timeHour" placeholder="08h00 - 09h00">
+    <label>Matière</label>
+    <select id="timeSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Enseignant</label><input id="timeTeacher" placeholder="Nom du professeur">
+    <button class="btn" onclick="addTimetable()">Ajouter une séance</button>
+  </div>${timetableList()}`;
 }
+
 function addTimetable(){
-let o={cl:document.getElementById('timeClass').value,day:document.getElementById('timeDay').value,hour:document.getElementById('timeHour').value,subject:document.getElementById('timeSubject').value,teacher:document.getElementById('timeTeacher').value};
-if(!o.hour)return alert('Ajoute un horaire.');
-timetables.push(o);save();render();
+  const o={
+    cl:document.getElementById('timeClass').value,
+    day:document.getElementById('timeDay').value,
+    hour:document.getElementById('timeHour').value,
+    subject:document.getElementById('timeSubject').value,
+    teacher:document.getElementById('timeTeacher').value
+  };
+  if(!o.hour)return alert('Ajoute un horaire.');
+  timetables.push(o);
+  save();
+  render();
 }
+
 function timetableList(){
-return `<div class="card"><h3>Séances enregistrées</h3>${timetables.map(t=>`<div class="listitem"><b>${esc(t.day)} · ${esc(t.hour)}</b><br>${esc(t.cl)} — ${esc(t.subject)}<br><small class="muted">${esc(t.teacher)}</small></div>`).join('')||'<p class="empty">Aucune séance ajoutée.</p>'}</div>`;
+  return `<div class="card"><h3>Séances enregistrées</h3>
+    ${timetables.map(t=>
+      `<div class="listitem"><b>${esc(t.day)} · ${esc(t.hour)}</b><br>
+      ${esc(t.cl)} — ${esc(t.subject)}<br>
+      <small class="muted">${esc(t.teacher)}</small></div>`
+    ).join('') || '<p class="empty">Aucune séance ajoutée.</p>'}
+  </div>`;
 }
 
 /* DEVOIRS */
 function assignmentsPage(){
-return heading('📝 Devoirs','Consulte les travaux ou ajoute un devoir de démonstration.')+
-`<div class="card"><h3>Nouveau devoir</h3>
-<label>Titre</label><input id="assTitle" placeholder="Ex. Exercices sur les fonctions">
-<label>Matière</label><select id="assSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Classe</label><select id="assClass">${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Date limite</label><input id="assDate" type="date">
-<textarea id="assDesc" placeholder="Consignes du devoir"></textarea>
-<button class="btn" onclick="addAssignment()">Publier le devoir</button></div>
-${assignmentList()}`;
+  return heading('📝 Devoirs','Consulte les travaux ou ajoute un devoir de démonstration.')+
+  `<div class="card">
+    <h3>Nouveau devoir</h3>
+    <label>Titre</label><input id="assTitle" placeholder="Ex. Exercices sur les fonctions">
+    <label>Matière</label><select id="assSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Classe</label><select id="assClass">${CLASSES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+    <label>Date limite</label><input id="assDate" type="date">
+    <textarea id="assDesc" placeholder="Consignes du devoir"></textarea>
+    <button class="btn" onclick="addAssignment()">Publier le devoir</button>
+  </div>${assignmentList()}`;
 }
+
 function addAssignment(){
-let title=document.getElementById('assTitle').value.trim();
-if(!title)return alert('Ajoute un titre.');
-assignments.unshift({title,subject:document.getElementById('assSubject').value,cl:document.getElementById('assClass').value,date:document.getElementById('assDate').value,desc:document.getElementById('assDesc').value,author:me().name});
-save();render();
+  const title=document.getElementById('assTitle').value.trim();
+  if(!title)return alert('Ajoute un titre.');
+  assignments.unshift({
+    title,
+    subject:document.getElementById('assSubject').value,
+    cl:document.getElementById('assClass').value,
+    date:document.getElementById('assDate').value,
+    desc:document.getElementById('assDesc').value,
+    author:me().name
+  });
+  save();
+  render();
 }
+
 function assignmentList(){
-return assignments.map(a=>`<div class="card"><span class="badge">${esc(a.cl)}</span><h3>${esc(a.title)}</h3><p>${esc(a.subject)} · Date limite : ${esc(a.date||'Non précisée')}</p><p>${esc(a.desc)}</p><small class="muted">Ajouté par ${esc(a.author)}</small></div>`).join('')||'<div class="card empty">Aucun devoir disponible.</div>';
+  return assignments.map(a=>
+    `<div class="card">
+      <span class="badge">${esc(a.cl)}</span>
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.subject)} · Date limite : ${esc(a.date||'Non précisée')}</p>
+      <p>${esc(a.desc)}</p>
+      <small class="muted">Ajouté par ${esc(a.author)}</small>
+    </div>`
+  ).join('') || '<div class="card empty">Aucun devoir disponible.</div>';
 }
 
 /* EXAMENS */
 function examsPage(){
-return heading('📋 Examens et évaluations','Organisation des évaluations en démonstration.')+
-`<div class="card"><h3>Ajouter une évaluation</h3>
-<label>Intitulé</label><input id="examTitle" placeholder="Ex. Devoir surveillé 1">
-<label>Classe</label><select id="examClass">${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Matière</label><select id="examSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Date</label><input id="examDate" type="date">
-<button class="btn" onclick="addExam()">Enregistrer</button></div>
-${exams.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.cl)} · ${esc(x.subject)} · ${esc(x.date)}</p></div>`).join('')||'<div class="card empty">Aucune évaluation ajoutée.</div>'}`;
+  return heading('📋 Examens et évaluations','Organisation des évaluations en démonstration.')+
+  `<div class="card">
+    <h3>Ajouter une évaluation</h3>
+    <label>Intitulé</label><input id="examTitle" placeholder="Ex. Devoir surveillé 1">
+    <label>Classe</label><select id="examClass">${CLASSES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+    <label>Matière</label><select id="examSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Date</label><input id="examDate" type="date">
+    <button class="btn" onclick="addExam()">Enregistrer</button>
+  </div>
+  ${exams.map(x=>
+    `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.cl)} · ${esc(x.subject)} · ${esc(x.date)}</p></div>`
+  ).join('') || '<div class="card empty">Aucune évaluation ajoutée.</div>'}`;
 }
+
 function addExam(){
-let title=document.getElementById('examTitle').value.trim();if(!title)return;
-exams.unshift({title,cl:document.getElementById('examClass').value,subject:document.getElementById('examSubject').value,date:document.getElementById('examDate').value});
-save();render();
+  const title=document.getElementById('examTitle').value.trim();
+  if(!title)return;
+  exams.unshift({
+    title,
+    cl:document.getElementById('examClass').value,
+    subject:document.getElementById('examSubject').value,
+    date:document.getElementById('examDate').value
+  });
+  save();
+  render();
 }
 
 /* NOTES */
 function gradesPage(){
-return heading('🎓 Notes et bulletins','Les notes de cette démonstration ne sont pas des résultats officiels.')+
-`<div class="card"><h3>Ajouter une note d'exemple</h3>
-<label>Élève (nom d'utilisateur local)</label><select id="gradeStudent">${users.filter(x=>x.role==='student').map(x=>`<option value="${esc(x.username)}">${esc(x.name)}</option>`).join('')}</select>
-<label>Matière</label><select id="gradeSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Note sur 20</label><input id="gradeValue" type="number" min="0" max="20" step=".25">
-<label>Type</label><select id="gradeType"><option>Interrogation</option><option>Devoir surveillé</option><option>Composition</option></select>
-<button class="btn" onclick="addGrade()">Enregistrer une note de démonstration</button></div>
-<div class="card"><h3>Mes notes enregistrées</h3>
-${grades.filter(g=>g.student===current).map(g=>`<div class="listitem">${esc(g.subject)} · ${esc(g.type)} : <b>${esc(g.value)}/20</b></div>`).join('')||'<p class="empty">Aucune note personnelle disponible.</p>'}
-</div>`;
+  return heading('🎓 Notes et bulletins','Les notes de cette démonstration ne sont pas des résultats officiels.')+
+  `<div class="card">
+    <h3>Ajouter une note d'exemple</h3>
+    <label>Élève</label>
+    <select id="gradeStudent">
+      ${users.filter(x=>x.role==='student').map(x=>
+        `<option value="${esc(x.username)}">${esc(x.name)}</option>`
+      ).join('')}
+    </select>
+    <label>Matière</label><select id="gradeSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Note sur 20</label><input id="gradeValue" type="number" min="0" max="20" step=".25">
+    <label>Type</label>
+    <select id="gradeType"><option>Interrogation</option><option>Devoir surveillé</option><option>Composition</option></select>
+    <button class="btn" onclick="addGrade()">Enregistrer une note de démonstration</button>
+  </div>
+  <div class="card"><h3>Mes notes enregistrées</h3>
+    ${grades.filter(g=>g.student===current).map(g=>
+      `<div class="listitem">${esc(g.subject)} · ${esc(g.type)} : <b>${esc(g.value)}/20</b></div>`
+    ).join('') || '<p class="empty">Aucune note personnelle disponible.</p>'}
+  </div>`;
 }
+
 function addGrade(){
-let v=Number(document.getElementById('gradeValue').value);
-if(!Number.isFinite(v)||v<0||v>20)return alert('La note doit être comprise entre 0 et 20.');
-let student=document.getElementById('gradeStudent').value;
-if(!student)return alert('Aucun élève enregistré.');
-grades.push({student,subject:document.getElementById('gradeSubject').value,value:v,type:document.getElementById('gradeType').value});
-notice(student,'Une note de démonstration a été ajoutée.');
-save();render();
+  const v=Number(document.getElementById('gradeValue').value);
+  if(!Number.isFinite(v)||v<0||v>20)return alert('La note doit être comprise entre 0 et 20.');
+  const student=document.getElementById('gradeStudent').value;
+  if(!student)return alert('Aucun élève enregistré.');
+  grades.push({
+    student,
+    subject:document.getElementById('gradeSubject').value,
+    value:v,
+    type:document.getElementById('gradeType').value
+  });
+  notice(student,'Une note de démonstration a été ajoutée.');
+  save();
+  render();
 }
 
 /* BIBLIOTHÈQUE */
 function libraryPage(){
-return heading('📚 Bibliothèque numérique','Partage des ressources pédagogiques.')+
-`<div class="card"><h3>Ajouter une ressource</h3>
-<label>Titre</label><input id="resTitle" placeholder="Titre du document">
-<label>Matière</label><select id="resSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
-<label>Type</label><select id="resType"><option>Cours</option><option>Exercice</option><option>Fiche de révision</option><option>Document</option></select>
-<textarea id="resDesc" placeholder="Description ou contenu pédagogique"></textarea>
-<button class="btn" onclick="addResource()">Ajouter à la bibliothèque</button></div>
-${resources.map(r=>`<div class="card"><span class="badge">${esc(r.type)}</span><h3>📘 ${esc(r.title)}</h3><p>${esc(r.subject)}</p><p>${esc(r.desc)}</p><small class="muted">Ajouté par ${esc(r.author)}</small></div>`).join('')||'<div class="card empty">La bibliothèque est encore vide.</div>'}`;
+  return heading('📚 Bibliothèque numérique','Partage des ressources pédagogiques.')+
+  `<div class="card">
+    <h3>Ajouter une ressource</h3>
+    <label>Titre</label><input id="resTitle" placeholder="Titre du document">
+    <label>Matière</label><select id="resSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Type</label>
+    <select id="resType"><option>Cours</option><option>Exercice</option><option>Fiche de révision</option><option>Document</option></select>
+    <textarea id="resDesc" placeholder="Description ou contenu pédagogique"></textarea>
+    <button class="btn" onclick="addResource()">Ajouter à la bibliothèque</button>
+  </div>
+  ${resources.map(r=>
+    `<div class="card">
+      <span class="badge">${esc(r.type)}</span>
+      <h3>📘 ${esc(r.title)}</h3>
+      <p>${esc(r.subject)}</p><p>${esc(r.desc)}</p>
+      <small class="muted">Ajouté par ${esc(r.author)}</small>
+    </div>`
+  ).join('') || '<div class="card empty">La bibliothèque est encore vide.</div>'}`;
 }
+
 function addResource(){
-let title=document.getElementById('resTitle').value.trim();if(!title)return alert('Ajoute un titre.');
-resources.unshift({title,subject:document.getElementById('resSubject').value,type:document.getElementById('resType').value,desc:document.getElementById('resDesc').value,author:me().name});
-save();render();
+  const title=document.getElementById('resTitle').value.trim();
+  if(!title)return alert('Ajoute un titre.');
+  resources.unshift({
+    title,
+    subject:document.getElementById('resSubject').value,
+    type:document.getElementById('resType').value,
+    desc:document.getElementById('resDesc').value,
+    author:me().name
+  });
+  save();
+  render();
 }
 
 /* GROUPES */
 function groupsPage(){
-let groups=['Club de mathématiques','Club de sciences','Lecture et culture','Informatique','Anglais','Vie scolaire','Arts et créativité','Environnement'];
-return heading('👥 Groupes','Des espaces de rencontre et de partage.')+
-`<div class="grid">${groups.map((g,i)=>`<div class="card"><div style="font-size:30px">${['🧮','🔬','📖','💻','🌍','🏫','🎨','🌱'][i]}</div><h3>${g}</h3><p class="muted">Communauté CARDILAS</p><button class="btn light" onclick="openModal('${g}','<p>Groupe de démonstration. Les discussions collectives seront activées avec le serveur.</p>')">Découvrir</button></div>`).join('')}</div>`;
+  const groups=[
+    'Club de mathématiques','Club de sciences','Lecture et culture',
+    'Informatique','Anglais','Vie scolaire','Arts et créativité','Environnement'
+  ];
+  return heading('👥 Groupes','Des espaces de rencontre et de partage.')+
+  `<div class="grid">
+    ${groups.map((g,i)=>
+      `<div class="card">
+        <div style="font-size:30px">${['🧮','🔬','📖','💻','🌍','🏫','🎨','🌱'][i]}</div>
+        <h3>${g}</h3><p class="muted">Communauté CARDILAS</p>
+        <button class="btn light" onclick="openModal('${g}','<p>Groupe de démonstration. Les discussions collectives seront activées avec le serveur.</p>')">Découvrir</button>
+      </div>`
+    ).join('')}
+  </div>`;
 }
 
 /* MESSAGERIE */
 function messagesPage(){
-return heading('💬 Messagerie','Les messages restent enregistrés sur cet appareil.')+
-`<div class="card"><h3>Nouveau message</h3>
-<label>Destinataire</label><select id="msgTo">${users.filter(x=>x.username!==current).map(x=>`<option value="${esc(x.username)}">${esc(x.name)}</option>`).join('')}</select>
-<textarea id="msgText" maxlength="600" placeholder="Écris ton message..."></textarea>
-<button class="btn" onclick="sendMessage()">Envoyer ➤</button></div>
-<div class="card"><h3>Conversations locales</h3>
-${messages.filter(m=>m.from===current||m.to===current).slice().reverse().map(m=>`<div class="listitem"><b>${m.from===current?'Moi':'De '+esc(m.from)}</b><p>${esc(m.text)}</p><small class="muted">${esc(m.date)}</small></div>`).join('')||'<p class="empty">Aucun message.</p>'}</div>`;
+  return heading('💬 Messagerie','Les messages restent enregistrés sur cet appareil.')+
+  `<div class="card">
+    <h3>Nouveau message</h3>
+    <label>Destinataire</label>
+    <select id="msgTo">
+      ${users.filter(x=>x.username!==current).map(x=>
+        `<option value="${esc(x.username)}">${esc(x.name)}</option>`
+      ).join('')}
+    </select>
+    <textarea id="msgText" maxlength="600" placeholder="Écris ton message..."></textarea>
+    <button class="btn" onclick="sendMessage()">Envoyer ➤</button>
+  </div>
+  <div class="card"><h3>Conversations locales</h3>
+    ${messages.filter(m=>m.from===current||m.to===current).slice().reverse().map(m=>
+      `<div class="listitem">
+        <b>${m.from===current?'Moi':'De '+esc(m.from)}</b>
+        <p>${esc(m.text)}</p><small class="muted">${esc(m.date)}</small>
+      </div>`
+    ).join('') || '<p class="empty">Aucun message.</p>'}
+  </div>`;
 }
+
 function sendMessage(){
-let to=document.getElementById('msgTo').value;
-let text=document.getElementById('msgText').value.trim();
-if(!to)return alert('Aucun autre compte local.');
-if(!text)return;
-messages.push({from:current,to,text,date:dateNow()});
-notice(to,'Nouveau message de '+current);save();render();
+  const to=document.getElementById('msgTo').value;
+  const text=document.getElementById('msgText').value.trim();
+  if(!to)return alert('Aucun autre compte local.');
+  if(!text)return;
+  messages.push({from:current,to,text,date:dateNow()});
+  notice(to,'Nouveau message de '+current);
+  save();
+  render();
 }
 
 /* SONDAGES */
 function pollsPage(){
-return heading('📊 Sondages','Participe aux consultations de la communauté.')+
-`<div class="card"><h3>Créer un sondage</h3>
-<input id="pollQuestion" placeholder="Ta question">
-<input id="pollA" placeholder="Choix A">
-<input id="pollB" placeholder="Choix B">
-<input id="pollC" placeholder="Choix C (facultatif)">
-<button class="btn" onclick="addPoll()">Créer le sondage</button></div>
-${polls.map(p=>`<div class="card"><h3>${esc(p.question)}</h3>${p.options.map((o,i)=>`<button class="btn light full" style="margin:4px 0;text-align:left" onclick="vote(${p.id},${i})">${esc(o)} · ${p.votes[i].length} vote(s)</button>`).join('')}</div>`).join('')||'<div class="card empty">Aucun sondage pour le moment.</div>'}`;
+  return heading('📊 Sondages','Participe aux consultations de la communauté.')+
+  `<div class="card">
+    <h3>Créer un sondage</h3>
+    <input id="pollQuestion" placeholder="Ta question">
+    <input id="pollA" placeholder="Choix A">
+    <input id="pollB" placeholder="Choix B">
+    <input id="pollC" placeholder="Choix C (facultatif)">
+    <button class="btn" onclick="addPoll()">Créer le sondage</button>
+  </div>
+  ${polls.map(p=>
+    `<div class="card">
+      <h3>${esc(p.question)}</h3>
+      ${p.options.map((o,i)=>
+        `<button class="btn light full" style="margin:4px 0;text-align:left" onclick="vote(${p.id},${i})">
+          ${esc(o)} · ${p.votes[i].length} vote(s)
+        </button>`
+      ).join('')}
+    </div>`
+  ).join('') || '<div class="card empty">Aucun sondage pour le moment.</div>'}`;
 }
+
 function addPoll(){
-let q=document.getElementById('pollQuestion').value.trim();
-let opts=['pollA','pollB','pollC'].map(x=>document.getElementById(x).value.trim()).filter(Boolean);
-if(!q||opts.length<2)return alert('Il faut une question et au moins deux choix.');
-polls.unshift({id:id(),question:q,options:opts,votes:opts.map(()=>[])});
-save();render();
+  const q=document.getElementById('pollQuestion').value.trim();
+  const opts=['pollA','pollB','pollC'].map(x=>document.getElementById(x).value.trim()).filter(Boolean);
+  if(!q||opts.length<2)return alert('Il faut une question et au moins deux choix.');
+  polls.unshift({id:id(),question:q,options:opts,votes:opts.map(()=>[])});
+  save();
+  render();
 }
+
 function vote(pid,index){
-let p=polls.find(x=>x.id===pid);if(!p)return;
-if(p.votes.some(v=>v.includes(current)))return alert('Tu as déjà participé à ce sondage.');
-p.votes[index].push(current);save();render();
+  const p=polls.find(x=>x.id===pid);
+  if(!p)return;
+  if(p.votes.some(v=>v.includes(current)))return alert('Tu as déjà participé à ce sondage.');
+  p.votes[index].push(current);
+  save();
+  render();
 }
 
 /* ASSISTANT PÉDAGOGIQUE */
 function aiPage(){
-return heading('🤖 CARDILAS IA','Ton espace d’aide aux apprentissages.')+
-`<div class="hero"><span class="pill">CARDILAS ACADEMY</span><h1>Apprends autrement !</h1><p>Prépare tes questions de cours et tes exercices.</p></div>
-<div class="card"><h3>Assistant pédagogique</h3>
-<label>Choisis une matière</label>
-<select id="aiSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
-<textarea id="aiQuestion" placeholder="Ex. Explique-moi les équations du premier degré..."></textarea>
-<button class="btn" onclick="askAI()">Préparer ma question</button>
-<div id="aiAnswer" class="listitem muted">L’assistant en ligne sera connecté au backend CARDILAS IA.</div></div>
-<div class="grid">
-<div class="card"><h3>📖 Comprendre un cours</h3><p class="muted">Demande des explications adaptées à ta classe.</p></div>
-<div class="card"><h3>✍️ S'entraîner</h3><p class="muted">Prépare des exercices et des corrections.</p></div>
-<div class="card"><h3>🧠 Réviser</h3><p class="muted">Organise tes révisions par matière.</p></div>
-</div>`;
+  return heading('🤖 CARDILAS IA','Ton espace d’aide aux apprentissages.')+
+  `<div class="hero">
+    <span class="pill">CARDILAS ACADEMY</span>
+    <h1>Apprends autrement !</h1>
+    <p>Prépare tes questions de cours et tes exercices.</p>
+  </div>
+  <div class="card">
+    <h3>Assistant pédagogique</h3>
+    <label>Choisis une matière</label>
+    <select id="aiSubject">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+    <textarea id="aiQuestion" placeholder="Ex. Explique-moi les équations du premier degré..."></textarea>
+    <button class="btn" onclick="askAI()">Préparer ma question</button>
+    <div id="aiAnswer" class="listitem muted">L’assistant en ligne sera connecté au service IA.</div>
+  </div>`;
 }
+
 function askAI(){
-let q=document.getElementById('aiQuestion').value.trim();
-let s=document.getElementById('aiSubject').value;
-if(!q)return;
-document.getElementById('aiAnswer').textContent='Question préparée pour CARDILAS IA ('+s+') : '+q+' — Pour obtenir une réponse réelle, il faudra connecter le service IA sécurisé au backend.';
+  const q=document.getElementById('aiQuestion').value.trim();
+  const s=document.getElementById('aiSubject').value;
+  if(!q)return;
+  document.getElementById('aiAnswer').textContent =
+    'Question préparée pour CARDILAS IA ('+s+') : '+q+
+    ' — Le service IA devra être connecté au backend pour répondre.';
 }
 
 /* ANNONCES */
 function announcementsPage(){
-return heading('📢 Annonces scolaires','Informations et communications de démonstration.')+
-`<div class="card"><h3>Ajouter une annonce</h3>
-<label>Titre</label><input id="annTitle" placeholder="Titre de l'annonce">
-<textarea id="annText" placeholder="Contenu de l'annonce"></textarea>
-<label>Classe concernée</label><select id="annClass"><option>Toutes les classes</option>${CLASSES.map(x=>`<option>${x}</option>`).join('')}</select>
-<button class="btn" onclick="addAnnouncement()">Publier l'annonce</button></div>
-${announcementList()}`;
+  return heading('📢 Annonces scolaires','Informations et communications de démonstration.')+
+  `<div class="card">
+    <h3>Ajouter une annonce</h3>
+    <label>Titre</label><input id="annTitle" placeholder="Titre de l'annonce">
+    <textarea id="annText" placeholder="Contenu de l'annonce"></textarea>
+    <label>Classe concernée</label>
+    <select id="annClass"><option>Toutes les classes</option>${CLASSES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+    <button class="btn" onclick="addAnnouncement()">Publier l'annonce</button>
+  </div>${announcementList()}`;
 }
+
 function addAnnouncement(){
-let title=document.getElementById('annTitle').value.trim();
-let text=document.getElementById('annText').value.trim();
-if(!title||!text)return alert('Ajoute un titre et un contenu.');
-announcements.unshift({title,text,cl:document.getElementById('annClass').value,author:me().name,date:dateNow()});
-save();render();
+  const title=document.getElementById('annTitle').value.trim();
+  const text=document.getElementById('annText').value.trim();
+  if(!title||!text)return alert('Ajoute un titre et un contenu.');
+  announcements.unshift({
+    title,text,
+    cl:document.getElementById('annClass').value,
+    author:me().name,
+    date:dateNow()
+  });
+  save();
+  render();
 }
+
 function announcementList(limit=100){
-return announcements.slice(0,limit).map(a=>`<div class="card"><span class="badge">${esc(a.cl)}</span><h3>📢 ${esc(a.title)}</h3><p>${esc(a.text)}</p><small class="muted">${esc(a.author)} · ${esc(a.date)}</small></div>`).join('')||'<div class="card empty">Aucune annonce.</div>';
+  return announcements.slice(0,limit).map(a=>
+    `<div class="card">
+      <span class="badge">${esc(a.cl)}</span>
+      <h3>📢 ${esc(a.title)}</h3>
+      <p>${esc(a.text)}</p>
+      <small class="muted">${esc(a.author)} · ${esc(a.date)}</small>
+    </div>`
+  ).join('') || '<div class="card empty">Aucune annonce.</div>';
 }
 
 /* PROFIL */
 function profilePage(){
-let u=me();
-return heading('👤 Mon profil','Ton identité CARDILAS.')+
-`<div class="card"><div class="posthead"><div class="avatar" style="width:65px;height:65px;font-size:24px">${esc(u.name[0])}</div><div><h3>${esc(u.name)}</h3><span class="badge">${roleName(u.role)}</span></div></div>
-<div class="listitem">Nom d'utilisateur : <b>@${esc(u.username)}</b></div>
-<div class="listitem">Classe : <b>${esc(u.className||'—')}</b></div>
-<div class="listitem">Matière : <b>${esc(u.subject||'—')}</b></div>
-<div class="listitem">Poste demandé : <b>${esc(u.position||'—')}</b></div>
-<div class="listitem">Statut : <b>${u.status==='pending'?'En attente de validation':'Compte de démonstration'}</b></div>
-<div class="listitem">Inscription : ${esc(u.created)}</div></div>`;
+  const u=me();
+  return heading('👤 Mon profil','Ton identité CARDILAS.')+
+  `<div class="card">
+    <div class="posthead">
+      <div class="avatar" style="width:65px;height:65px;font-size:24px">${esc(u.name[0])}</div>
+      <div><h3>${esc(u.name)}</h3><span class="badge">${roleName(u.role)}</span></div>
+    </div>
+    <div class="listitem">Adresse e-mail : <b>${esc(u.email)}</b></div>
+    <div class="listitem">Classe : <b>${esc(u.className||'—')}</b></div>
+    <div class="listitem">Matière : <b>${esc(u.subject||'—')}</b></div>
+    <div class="listitem">Poste demandé : <b>${esc(u.position||'—')}</b></div>
+    <div class="listitem">Statut : <b>${u.status==='pending'?'En attente de validation':'Actif'}</b></div>
+    <div class="listitem">Inscription : ${esc(u.created)}</div>
+  </div>`;
 }
 
 /* NOTIFICATIONS */
 function notificationsPage(){
-let mine=notifications.filter(n=>n.user===current);
-mine.forEach(n=>n.read=true);save();
-return heading('🔔 Notifications','Les nouveautés de ton compte.')+
-`<div class="card">${mine.map(n=>`<div class="listitem">🔔 ${esc(n.text)}<br><small class="muted">${esc(n.date)}</small></div>`).join('')||'<div class="empty">Tu es à jour !</div>'}</div>`;
+  const mine=notifications.filter(n=>n.user===current);
+  mine.forEach(n=>n.read=true);
+  save();
+  return heading('🔔 Notifications','Les nouveautés de ton compte.')+
+  `<div class="card">
+    ${mine.map(n=>
+      `<div class="listitem">🔔 ${esc(n.text)}<br><small class="muted">${esc(n.date)}</small></div>`
+    ).join('') || '<div class="empty">Tu es à jour !</div>'}
+  </div>`;
 }
 
 /* PARAMÈTRES */
 function settingsPage(){
-return heading('⚙️ Paramètres','Personnalise ton expérience.')+
-`<div class="card"><h3>🎨 Thèmes</h3><div class="row">
-${[['blue','Bleu royal'],['purple','Violet'],['green','Vert'],['orange','Orange'],['pink','Rose'],['dark','Sombre']].map(x=>`<button class="btn light" onclick="setTheme('${x[0]}')">${x[1]}</button>`).join('')}
-</div></div>
-<div class="card"><h3>🔐 Compte et sécurité</h3><p class="muted">Cette version est locale et ne dispose pas encore d'une authentification sécurisée.</p><button class="btn danger" onclick="logout()">Déconnexion</button></div>
-<div class="card"><h3>À propos</h3><b>CARDILAS · CEG 3 BOHICON</b><p class="muted">Apprendre, réussir, bâtir notre avenir.</p></div>`;
+  return heading('⚙️ Paramètres','Personnalise ton expérience.')+
+  `<div class="card">
+    <h3>🎨 Thèmes</h3>
+    <div class="row">
+      ${[
+        ['blue','Bleu royal'],['purple','Violet'],['green','Vert'],
+        ['orange','Orange'],['pink','Rose'],['dark','Sombre']
+      ].map(x=>
+        `<button class="btn light" onclick="setTheme('${x[0]}')">${x[1]}</button>`
+      ).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h3>🔐 Compte et sécurité</h3>
+    <p class="muted">Ton compte est authentifié par le serveur CARDILAS. Les paramètres de sécurité avancés seront ajoutés progressivement.</p>
+    <button class="btn danger" onclick="logout()">Déconnexion</button>
+  </div>
+  <div class="card">
+    <h3>À propos</h3>
+    <b>CARDILAS · CEG 3 BOHICON</b>
+    <p class="muted">Apprendre, réussir, bâtir notre avenir.</p>
+  </div>`;
 }
+
 function setTheme(t){
-document.body.className=t==='blue'?'':t;
-localStorage.setItem('cd_theme',t);
+  document.body.className=t==='blue'?'':t;
+  localStorage.setItem('cd_theme',t);
 }
 
-/* ESPACE PROPRIÉTAIRE */
+/* ESPACE PROPRIÉTAIRE - APERÇU LOCAL */
 function ownerPage(){
-return heading('👑 Espace propriétaire','Zone de démonstration : les droits de propriétaire doivent être définis et vérifiés côté serveur.')+
-`<div class="card"><h3>👥 Candidatures administratives</h3>
-<p class="muted">Les candidatures ci-dessous sont enregistrées localement. Cette page ne constitue pas un contrôle d'accès sécurisé.</p>
-${users.filter(u=>u.role==='admin').map(u=>`<div class="listitem"><b>${esc(u.name)}</b><br>${esc(u.position)}<br><span class="badge">${esc(u.status)}</span></div>`).join('')||'<p class="empty">Aucune candidature administrative.</p>'}
-</div>
-<div class="card"><h3>📊 Vue d'ensemble</h3>
-<div class="grid"><div class="stat">Comptes<strong>${users.length}</strong></div><div class="stat">Publications<strong>${posts.length}</strong></div><div class="stat">Annonces<strong>${announcements.length}</strong></div></div>
-</div>
-<div class="card"><h3>🔒 Gestion des accès</h3><p class="muted">L'approbation réelle des administrateurs, l'attribution des permissions et la nomination des responsables doivent être réalisées depuis le serveur avec une authentification du propriétaire.</p></div>`;
+  return heading('👑 Espace propriétaire','La gestion sécurisée des droits doit être effectuée par les routes protégées du serveur.')+
+  `<div class="card">
+    <h3>👥 Candidatures administratives</h3>
+    <p class="muted">Aperçu des comptes connus sur cet appareil. Cette liste locale ne valide aucun compte.</p>
+    ${users.filter(u=>u.role==='admin').map(u=>
+      `<div class="listitem">
+        <b>${esc(u.name)}</b><br>${esc(u.position)}
+        <br><span class="badge">${esc(u.status)}</span>
+      </div>`
+    ).join('') || '<p class="empty">Aucune candidature locale.</p>'}
+  </div>
+  <div class="card">
+    <h3>📊 Vue d'ensemble</h3>
+    <div class="grid">
+      <div class="stat">Comptes<strong>${users.length}</strong></div>
+      <div class="stat">Publications<strong>${posts.length}</strong></div>
+      <div class="stat">Annonces<strong>${announcements.length}</strong></div>
+    </div>
+  </div>`;
 }
 
-/* CHARGEMENT DES CLASSES DEPUIS LE SERVEUR CARDILAS */
+/* CHARGEMENT DES CLASSES DEPUIS SUPABASE VIA RENDER */
 async function loadClasses(){
-    const select = document.getElementById('regClass');
-    select.innerHTML = '<option value="">Chargement des classes...</option>';
+  const select=document.getElementById('regClass');
+  select.innerHTML='<option value="">Chargement des classes...</option>';
 
-    try {
-        const response = await fetch(API_BASE + '/api/classes');
-        const data = await response.json();
+  try{
+    const response=await fetch(API_BASE+'/api/classes');
+    const data=await response.json();
 
-        if (!response.ok || !data.success || !Array.isArray(data.classes)) {
-            throw new Error('Réponse invalide du serveur');
-        }
-
-        CLASSES = data.classes
-            .map(classe => classe.name)
-            .filter(Boolean);
-
-        if (CLASSES.length === 0) {
-            throw new Error('Aucune classe reçue');
-        }
-
-        select.innerHTML = CLASSES.map(classe =>
-            `<option value="${esc(classe)}">${esc(classe)}</option>`
-        ).join('');
-
-        console.log('CARDILAS : classes chargées depuis le serveur', CLASSES);
-
-    } catch (error) {
-        console.error('Erreur de chargement des classes :', error);
-        select.innerHTML = '<option value="">Classes indisponibles</option>';
-        document.getElementById('authMessage').textContent =
-            'Impossible de charger les classes. Vérifie ta connexion puis actualise la page.';
-    } finally {
-        if (current && me()) {
-            enter();
-        }
+    if(!response.ok || !data.success || !Array.isArray(data.classes)){
+      throw new Error('Réponse invalide du serveur.');
     }
+
+    CLASS_ROWS=data.classes;
+    CLASSES=CLASS_ROWS.map(c=>c.name).filter(Boolean);
+
+    if(CLASS_ROWS.length===0){
+      throw new Error('Aucune classe reçue.');
+    }
+
+    select.innerHTML=CLASS_ROWS.map(c=>
+      `<option value="${Number(c.id)}">${esc(c.name)}</option>`
+    ).join('');
+
+    console.log('CARDILAS : classes chargées',CLASS_ROWS);
+
+  }catch(error){
+    console.error('Erreur de chargement des classes :',error);
+    select.innerHTML='<option value="">Classes indisponibles</option>';
+    document.getElementById('authMessage').textContent =
+      'Impossible de charger les classes. Vérifie ta connexion puis actualise la page.';
+  }
 }
 
 /* DÉMARRAGE */
-let theme = localStorage.getItem('cd_theme');
-if (theme) setTheme(theme);
+const savedTheme=localStorage.getItem('cd_theme');
+if(savedTheme)setTheme(savedTheme);
 
-if (!current || !me()) {
-    document.getElementById('auth').classList.remove('hidden');
+if(!current || !me()){
+  document.getElementById('auth').classList.remove('hidden');
 }
 
 loadClasses();
