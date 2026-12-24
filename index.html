@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -194,7 +193,8 @@ th{color:var(--blue)}
 
 <script>
 /* DONNÉES LOCALES */
-const CLASSES=['6e','5e','4e','3e','2nde A','2nde B','2nde C','2nde D','1ère A','1ère B','1ère C','1ère D','Terminale A','Terminale B','Terminale C','Terminale D'];
+let CLASSES = [];
+const API_BASE = 'https://cardigram-server.onrender.com';
 const SUBJECTS=['Mathématiques','Français','Anglais','Histoire-Géographie','Sciences physiques','SVT','Informatique','EPS'];
 const COLORS=[
 'linear-gradient(135deg,#1746a2,#538cf0)',
@@ -685,11 +685,54 @@ ${users.filter(u=>u.role==='admin').map(u=>`<div class="listitem"><b>${esc(u.nam
 <div class="card"><h3>🔒 Gestion des accès</h3><p class="muted">L'approbation réelle des administrateurs, l'attribution des permissions et la nomination des responsables doivent être réalisées depuis le serveur avec une authentification du propriétaire.</p></div>`;
 }
 
+/* CHARGEMENT DES CLASSES DEPUIS LE SERVEUR CARDILAS */
+async function loadClasses(){
+    const select = document.getElementById('regClass');
+    select.innerHTML = '<option value="">Chargement des classes...</option>';
+
+    try {
+        const response = await fetch(API_BASE + '/api/classes');
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !Array.isArray(data.classes)) {
+            throw new Error('Réponse invalide du serveur');
+        }
+
+        CLASSES = data.classes
+            .map(classe => classe.name)
+            .filter(Boolean);
+
+        if (CLASSES.length === 0) {
+            throw new Error('Aucune classe reçue');
+        }
+
+        select.innerHTML = CLASSES.map(classe =>
+            `<option value="${esc(classe)}">${esc(classe)}</option>`
+        ).join('');
+
+        console.log('CARDILAS : classes chargées depuis le serveur', CLASSES);
+
+    } catch (error) {
+        console.error('Erreur de chargement des classes :', error);
+        select.innerHTML = '<option value="">Classes indisponibles</option>';
+        document.getElementById('authMessage').textContent =
+            'Impossible de charger les classes. Vérifie ta connexion puis actualise la page.';
+    } finally {
+        if (current && me()) {
+            enter();
+        }
+    }
+}
+
 /* DÉMARRAGE */
-document.getElementById('regClass').innerHTML=CLASSES.map(x=>`<option>${x}</option>`).join('');
-let theme=localStorage.getItem('cd_theme');if(theme)setTheme(theme);
-if(current&&me())enter();
-else document.getElementById('auth').classList.remove('hidden');
+let theme = localStorage.getItem('cd_theme');
+if (theme) setTheme(theme);
+
+if (!current || !me()) {
+    document.getElementById('auth').classList.remove('hidden');
+}
+
+loadClasses();
 </script>
 </body>
 </html>
